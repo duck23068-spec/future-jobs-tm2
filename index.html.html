@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Jobs Explorer — Thanh Mien 2 High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       CUSTOM THEME, TYPOGRAPHY & MULTI-LAYERED ANIMATIONS
+       ========================================================================= */
+    :root {
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 194, 219, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(165, 243, 252, 0.55) 0%, transparent 44%),
+        radial-gradient(circle at 82% 86%, rgba(221, 214, 254, 0.5) 0%, transparent 45%),
+        linear-gradient(160deg, #f8faff 0%, #fff7fb 48%, #f2fbff 100%);
+      color: #1e293b;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Ambient floating background blobs */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(44px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes blobDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(18px, -16px) scale(1.06); }
+      100% { transform: translate(-14px, 14px) scale(0.97); }
+    }
+
+    /* Chibi character idle & action animations anchored around chibi center (180, 185) */
+    .chibi-rig {
+      transform-origin: 180px 245px;
+      animation: chibiIdleBob 3.1s ease-in-out infinite;
+    }
+
+    @keyframes chibiIdleBob {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-4px) scale(1.012, 0.99); }
+    }
+
+    .chibi-head-sway {
+      transform-origin: 180px 148px;
+      animation: chibiHeadSway 4.2s ease-in-out infinite;
+    }
+
+    @keyframes chibiHeadSway {
+      0%, 100% { transform: rotate(-1.1deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+
+    .chibi-hair-sway {
+      transform-origin: 180px 72px;
+      animation: chibiHairSway 3.6s ease-in-out infinite;
+    }
+
+    @keyframes chibiHairSway {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(1.4deg) translateX(1px); }
+    }
+
+    /* Smooth vertical oval eye blinking anchored cleanly at each eye's center */
+    .chibi-eye-left {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chibiBlinkLeft 4.4s infinite;
+    }
+
+    .chibi-eye-right {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chibiBlinkRight 4.4s infinite;
+    }
+
+    @keyframes chibiBlinkLeft {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94%, 96% { transform: scaleY(0.1); }
+    }
+
+    @keyframes chibiBlinkRight {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94%, 96% { transform: scaleY(0.1); }
+    }
+
+    /* Triggered multi-step action animations */
+    .anim-cheer {
+      animation: cheerBounce 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    @keyframes cheerBounce {
+      0% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-18px) scale(1.04) rotate(-2deg); }
+      50% { transform: translateY(-5px) scale(0.98) rotate(2deg); }
+      75% { transform: translateY(-12px) scale(1.02) rotate(-1deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .anim-wave-arm {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: waveArm 1.1s ease-in-out 2 !important;
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-34deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-38deg); }
+    }
+
+    .anim-work-pulse {
+      animation: workPulse 0.85s ease-in-out 2 !important;
+    }
+
+    @keyframes workPulse {
+      0%, 100% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.04) translateY(-7px) rotate(1.4deg); }
+      70% { transform: scale(0.98) translateY(2px) rotate(-1.4deg); }
+    }
+
+    .anim-spin-badge {
+      animation: spinBadge 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes spinBadge {
+      0% { transform: scale(0.6) rotate(-18deg); opacity: 0.3; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Progress bar shimmer */
+    .progress-shimmer {
+      background-size: 200% 100%;
+      animation: progressShimmer 2.4s linear infinite;
+    }
+
+    @keyframes progressShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Floating particles & scene props */
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .float-fast {
+      animation: floatFast 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes floatFast {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.06); }
+    }
+
+    .spin-slow {
+      transform-origin: center;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Selection pill tactile feedback */
+    .choice-pill {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.2s ease,
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .choice-pill:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .choice-pill:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .shake-gentle {
+      animation: shakeGentle 0.38s ease-in-out;
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* Speech bubble pop-in */
+    .bubble-pop {
+      animation: bubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.86); }
+      100% { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+
+    /* Stage reveal transition */
+    .stage-enter {
+      animation: stageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stageEnter {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sparkle particle pop */
+    @keyframes particleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 40px), var(--ty, -60px)) scale(1.25) rotate(140deg);
+      }
+    }
+
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: particleBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.6);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-slate-900">
+  <!-- Ambient Pastel Background Accents -->
+  <div class="ambient-blob w-80 h-80 bg-pink-200 top-[-60px] left-[-60px]"></div>
+  <div class="ambient-blob w-96 h-96 bg-cyan-200 top-[10%] right-[-90px]" style="animation-delay: -4s;"></div>
+  <div class="ambient-blob w-80 h-80 bg-violet-200 bottom-[-70px] left-[22%]" style="animation-delay: -8s;"></div>
+
+  <!-- Top Navigation & Stage Stepper -->
+  <header class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2">
+    <div class="bg-white/80 backdrop-blur-md border border-white/90 shadow-lg shadow-slate-200/50 rounded-3xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Thanh Mien 2 Emblem SVG -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-pink-500 p-0.5 shadow-md shrink-0">
+          <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L35 10V21C35 29.8 28.6 35.8 20 38C11.4 35.8 5 29.8 5 21V10L20 4Z" fill="url(#emblemGrad)" />
+              <path d="M12 16L20 12L28 16L20 20L12 16Z" fill="#FFFFFF" />
+              <path d="M15 18.5V23.5C15 25.2 17.2 26.5 20 26.5C22.8 26.5 25 25.2 25 23.5V18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="emblemGrad" x1="5" y1="4" x2="35" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284C7" />
+                  <stop offset="0.55" stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#EC4899" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+              Thanh Mien 2 High School
+            </span>
+            <span class="text-xs font-semibold text-pink-600 hidden sm:inline">• English Presentation Edition</span>
+          </div>
+          <h1 class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+            Future Jobs Interactive Explorer
+          </h1>
+        </div>
+      </div>
+
+      <!-- 3-Stage Stepper Pills -->
+      <nav aria-label="Game Stages" class="flex items-center gap-1.5 sm:gap-2">
+        <button id="stepBtn1" onclick="jumpToStageIfAllowed(1)" class="px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-indigo-600 text-white shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-xs">1</span>
+          <span>Student Skin</span>
+        </button>
+        <span class="text-slate-300 font-bold">›</span>
+        <button id="stepBtn2" onclick="jumpToStageIfAllowed(2)" class="px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-500 hover:bg-slate-200">
+          <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">2</span>
+          <span>5+5 Traits</span>
+        </button>
+        <span class="text-slate-300 font-bold">›</span>
+        <button id="stepBtn3" onclick="jumpToStageIfAllowed(3)" class="px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-500 hover:bg-slate-200">
+          <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">3</span>
+          <span>Future Job</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <!-- Toast / Gentle Feedback Banner (no alert/confirm) -->
+    <div id="feedbackToast" class="hidden mb-4 mx-auto max-w-xl bg-amber-50 border border-amber-200 text-amber-900 px-4 py-2.5 rounded-2xl shadow-sm text-sm font-semibold flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">✨</span>
+        <span id="feedbackText"></span>
+      </div>
+      <button onclick="hideFeedbackToast()" class="text-amber-700 hover:text-amber-950 font-bold px-2 py-0.5 rounded-lg hover:bg-amber-100 cursor-pointer">✕</button>
+    </div>
+
+    <!-- =====================================================================
+         STAGE 1: STUDENT SKIN SELECTION (THANH MIEN 2 HIGH SCHOOL)
+         ===================================================================== -->
+    <section id="stage1" class="stage-enter">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-100 text-pink-700 mb-2">
+          <span>🎓</span> Stage 1 of 3 • Character Creation
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+          Choose Your Thanh Mien 2 Student Skin
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+          Pick your school avatar to begin your journey from Thanh Mien 2 High School into tomorrow’s careers!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left/Center: Two Skin Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Male Student Card -->
+          <div
+            id="cardMale"
+            role="button"
+            tabindex="0"
+            onclick="selectStudentSkin('male')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStudentSkin('male');}"
+            class="group relative bg-white/85 backdrop-blur-md rounded-3xl p-5 border-2 border-sky-200 hover:border-sky-400 shadow-lg hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">
+                ♂ Male Skin
+              </span>
+              <span id="badgeMale" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow-sm">
+                ✓ Selected
+              </span>
+            </div>
+
+            <!-- Preview SVG Box -->
+            <div class="relative h-56 rounded-2xl bg-gradient-to-b from-sky-100 via-indigo-50 to-white border border-sky-100 overflow-hidden flex items-center justify-center my-2">
+              <div id="previewMaleSvg" class="w-44 h-52"></div>
+            </div>
+
+            <div class="mt-2">
+              <h3 class="font-display text-xl font-bold text-slate-800 group-hover:text-sky-700 transition">
+                Thanh Mien 2 Male Student
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Crisp white uniform shirt, neat tie &amp; school emblem, navy trousers, and sporty backpack.
+              </p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">TM2 Crest</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Neat Tie</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">School Bag</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Female Student Card -->
+          <div
+            id="cardFemale"
+            role="button"
+            tabindex="0"
+            onclick="selectStudentSkin('female')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectStudentSkin('female');}"
+            class="group relative bg-white/85 backdrop-blur-md rounded-3xl p-5 border-2 border-pink-200 hover:border-pink-400 shadow-lg hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-700">
+                ♀ Female Skin
+              </span>
+              <span id="badgeFemale" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white shadow-sm">
+                ✓ Selected
+              </span>
+            </div>
+
+            <!-- Preview SVG Box -->
+            <div class="relative h-56 rounded-2xl bg-gradient-to-b from-pink-100 via-rose-50 to-white border border-pink-100 overflow-hidden flex items-center justify-center my-2">
+              <div id="previewFemaleSvg" class="w-44 h-52"></div>
+            </div>
+
+            <div class="mt-2">
+              <h3 class="font-display text-xl font-bold text-slate-800 group-hover:text-pink-700 transition">
+                Thanh Mien 2 Female Student
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Smart white blouse with ribbon &amp; school badge, pleated navy skirt, flowing hair, and satchel.
+              </p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">TM2 Crest</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Cute Ribbon</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Pleated Skirt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Interactive Stage Preview & Proceed Button -->
+        <div class="lg:col-span-5 bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-white shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Live Avatar Stage</span>
+                <h3 id="stage1AvatarTitle" class="font-display text-xl font-bold text-slate-800">
+                  Thanh Mien 2 Male Student
+                </h3>
+              </div>
+              <button
+                type="button"
+                onclick="triggerStage1Cheer()"
+                class="px-3 py-1.5 rounded-2xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 transition cursor-pointer shadow-sm"
+              >
+                🎉 Cheer!
+              </button>
+            </div>
+
+            <!-- Interactive Stage Canvas -->
+            <div
+              id="stage1SceneBox"
+              onclick="triggerStage1Cheer()"
+              title="Click the student to cheer!"
+              class="relative h-72 sm:h-80 rounded-2xl overflow-hidden border border-indigo-100 bg-gradient-to-b from-sky-200 via-pink-50 to-emerald-50 cursor-pointer select-none flex items-end justify-center"
+            >
+              <!-- Decorative campus clouds & sakura petals -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice">
+                <circle cx="65" cy="58" r="24" fill="#FFF7ED" opacity="0.85" class="float-slow" />
+                <circle cx="88" cy="64" r="18" fill="#FFF7ED" opacity="0.85" class="float-slow" />
+                <circle cx="345" cy="50" r="22" fill="#FFF7ED" opacity="0.8" class="float-slow" style="animation-delay:-2s" />
+                <!-- Distant school roof silhouette -->
+                <path d="M250 195 L325 152 L400 195 V245 H250 Z" fill="#E0E7FF" opacity="0.7" />
+                <rect x="275" y="205" width="18" height="16" rx="3" fill="#C7D2FE" />
+                <rect x="315" y="205" width="18" height="16" rx="3" fill="#C7D2FE" />
+                <rect x="355" y="205" width="18" height="16" rx="3" fill="#C7D2FE" />
+                <!-- Ground lawn & path -->
+                <ellipse cx="210" cy="285" rx="220" ry="48" fill="#BBF7D0" opacity="0.85" />
+                <ellipse cx="210" cy="282" rx="125" ry="20" fill="#FEF9C3" opacity="0.75" />
+              </svg>
+
+              <!-- Speech Bubble -->
+              <div id="stage1Bubble" class="bubble-pop absolute top-3 left-3 right-3 sm:left-auto sm:right-3 sm:max-w-[235px] bg-white/95 backdrop-blur border border-indigo-100 rounded-2xl px-3.5 py-2 shadow-md z-20 text-xs font-semibold text-slate-700">
+                Hello! I’m proud to study at Thanh Mien 2 High School!
+              </div>
+
+              <!-- Particle Burst Layer -->
+              <div id="stage1Particles" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+              <!-- Character Mount -->
+              <div id="stage1CharacterMount" class="relative z-10 w-56 sm:w-64 h-64 sm:h-72 flex items-end justify-center"></div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">
+              Tip: Click any skin card or click the student to see a cheer animation!
+            </p>
+            <button
+              type="button"
+              onclick="goToStage(2)"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-bold text-base text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:brightness-105 active:scale-[0.98] shadow-lg shadow-indigo-500/25 transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Start Exploring</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STAGE 2: SKILLS & INTERESTS SELECTION (5 + 5 = 10 CHOICES)
+         ===================================================================== -->
+    <section id="stage2" class="hidden stage-enter">
+      <div class="text-center max-w-2xl mx-auto mb-5">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-cyan-100 text-cyan-800 mb-2">
+          <span>⚡</span> Stage 2 of 3 • Block D Profile Builder
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+          Pick 5 Block D Skills &amp; 5 Interests
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1">
+          Tailored for <strong>Block D (Math, Literature &amp; English)</strong>: pick <strong>5 skills</strong> and <strong>5 interests</strong>. Reaching 10/10 unlocks your future job!
+        </p>
+      </div>
+
+      <!-- Progress Bar Card -->
+      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-white shadow-lg mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-display font-bold text-slate-800 text-base sm:text-lg">
+              Profile Progress: <span id="totalProgressCount" class="text-indigo-600">0</span> / 10
+            </span>
+            <span id="skillCounterBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-700">
+              Skills: 0 / 5
+            </span>
+            <span id="interestCounterBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700">
+              Interests: 0 / 5
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="autoFillRandomTraits()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+            >
+              🎲 Randomize 5+5
+            </button>
+            <button
+              type="button"
+              onclick="clearAllTraits()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer"
+            >
+              ↺ Reset
+            </button>
+            <button
+              id="instantRevealBtn"
+              type="button"
+              onclick="goToStage(3)"
+              class="hidden px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 shadow-md transition cursor-pointer animate-bounce"
+            >
+              View My Future Job →
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Progress Track -->
+        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/70">
+          <div
+            id="mainProgressBar"
+            class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 progress-shimmer transition-all duration-300 ease-out"
+          ></div>
+        </div>
+
+        <p id="progressStatusMessage" class="text-xs sm:text-sm font-medium text-slate-600 mt-2">
+          Choose 5 skills and 5 interests to complete your profile.
+        </p>
+      </div>
+
+      <!-- Two Selection Columns: 10 Skills & 10 Interests -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Skills Panel -->
+        <div id="skillsColumnCard" class="bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-indigo-100 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">📚</span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-800">Block D Skills (10)</h3>
+                <p class="text-xs text-slate-500">Select 5 strengths across English, Literature &amp; Math</p>
+              </div>
+            </div>
+            <span id="skillsPillFraction" class="font-display font-bold text-sm px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              0/5
+            </span>
+          </div>
+          <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Interests Panel -->
+        <div id="interestsColumnCard" class="bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-pink-100 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl">🌟</span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-800">Block D Interests (10)</h3>
+                <p class="text-xs text-slate-500">Select 5 Block D fields that inspire you most</p>
+              </div>
+            </div>
+            <span id="interestsPillFraction" class="font-display font-bold text-sm px-3 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-200">
+              0/5
+            </span>
+          </div>
+          <div id="interestsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="mt-6 flex items-center justify-between">
+        <button
+          type="button"
+          onclick="goToStage(1)"
+          class="px-5 py-2.5 rounded-2xl font-bold text-sm bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm transition cursor-pointer"
+        >
+          ← Back to Student Skin
+        </button>
+        <span class="text-xs font-semibold text-slate-500">
+          Auto-advances to Stage 3 at 10/10 selections!
+        </span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STAGE 3: FUTURE CAREER SKIN & TWO DETAILED INFORMATION PANELS
+         ===================================================================== -->
+    <section id="stage3" class="hidden stage-enter">
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+            <span>🚀</span> Stage 3 of 3 • Career Match Revealed
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+            Your Future Job Avatar &amp; Career Insights
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="goToStage(2)"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm transition cursor-pointer"
+          >
+            ✎ Adjust 5+5 Choices
+          </button>
+          <button
+            type="button"
+            onclick="resetEntireGame()"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-pink-500 hover:brightness-105 shadow-md transition cursor-pointer"
+          >
+            ↺ Play Again / Demo Another
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Career Stage: Left = Character & Interactive Scene, Right = Two Info Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT / CENTER: Future Job Character Skin & Interactive Scene -->
+        <div class="lg:col-span-6 bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-6 border border-white shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span id="careerCategoryTag" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                Future Tech
+              </span>
+              <h3 id="stage3AvatarCaption" class="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">
+                AI Robotics Engineer
+              </h3>
+            </div>
+            <span id="stage3SkinOriginTag" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+              TM2 Male Skin
+            </span>
+          </div>
+
+          <!-- Interactive Career Scene Box -->
+          <div
+            id="careerSceneContainer"
+            class="relative h-80 sm:h-96 rounded-3xl overflow-hidden border-2 border-indigo-100 shadow-inner select-none flex items-end justify-center"
+          >
+            <!-- Dynamic Background Layer -->
+            <div id="careerBgLayer" class="absolute inset-0 transition-all duration-500"></div>
+
+            <!-- Interactive Props / Hotspots Layer -->
+            <div id="careerPropsLayer" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+            <!-- Speech Bubble -->
+            <div
+              id="careerSpeechBubble"
+              onclick="cycleSpeechBubble()"
+              title="Click to hear another presentation point!"
+              class="bubble-pop cursor-pointer absolute top-3.5 left-3.5 right-3.5 sm:max-w-[270px] bg-white/95 backdrop-blur border border-indigo-100 rounded-2xl px-3.5 py-2.5 shadow-lg z-30 text-xs sm:text-sm font-semibold text-slate-700 leading-snug"
+            >
+              Tap me or my gear to explore my future role!
+            </div>
+
+            <!-- Particle Burst Layer -->
+            <div id="stage3Particles" class="absolute inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+            <!-- Future Job Character Mount -->
+            <div
+              id="careerCharacterMount"
+              role="button"
+              tabindex="0"
+              aria-label="Interact with future career character"
+              onclick="triggerCharacterAction('wave')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterAction('wave');}"
+              class="relative z-20 w-64 sm:w-72 h-72 sm:h-80 flex items-end justify-center cursor-pointer"
+            ></div>
+          </div>
+
+          <!-- Interactive Action Buttons Below Stage -->
+          <div class="mt-4 grid grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              onclick="triggerCharacterAction('wave')"
+              class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+            >
+              <span>👋</span>
+              <span>Wave &amp; Greet</span>
+            </button>
+            <button
+              type="button"
+              onclick="triggerCharacterAction('work')"
+              class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+            >
+              <span>⚙️</span>
+              <span>Demo Skill</span>
+            </button>
+            <button
+              type="button"
+              onclick="triggerCharacterAction('cheer')"
+              class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+            >
+              <span>🎉</span>
+              <span>Cheer &amp; Mood</span>
+            </button>
+          </div>
+
+          <!-- Selected Traits Summary Chips -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              Your Selected 5 Skills &amp; 5 Interests
+            </p>
+            <div id="selectedTraitsSummary" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: TWO DISTINCT INFORMATION PANELS -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <!-- PANEL 1: Career Identity & Market Competition -->
+          <div class="bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-indigo-100 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-violet-100 text-violet-700">
+                Panel 1 • Career Identity &amp; Market Competition
+              </span>
+              <span id="matchScoreBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">
+                94% Trait Match
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div id="careerIconBox" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-pink-500 text-white text-2xl flex items-center justify-center shadow-md shrink-0 anim-spin-badge">
+                🤖
+              </div>
+              <div>
+                <h3 id="panelCareerTitle" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">
+                  AI Robotics Engineer
+                </h3>
+                <p id="panelCareerTagline" class="text-sm text-slate-600 mt-1">
+                  Designing intelligent robots and autonomous systems for healthcare, space, and smart factories.
+                </p>
+              </div>
+            </div>
+
+            <!-- Market Competition Block -->
+            <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                  Market Competition Level
+                </span>
+                <span id="competitionBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                  Moderate–High Competition
+                </span>
+              </div>
+
+              <!-- Visual Meter -->
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-2.5">
+                <div id="competitionMeterBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-500" style="width: 72%;"></div>
+              </div>
+
+              <p id="competitionSummary" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                High global demand creates strong opportunities, though specialized AI &amp; hardware portfolios stand out most.
+              </p>
+            </div>
+          </div>
+
+          <!-- PANEL 2: Estimated Salary & Main Responsibilities -->
+          <div class="bg-white/85 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-pink-100 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-pink-100 text-pink-700">
+                Panel 2 • Salary &amp; Main Responsibilities
+              </span>
+              <span id="growthOutlookBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-cyan-100 text-cyan-800">
+                📈 +24% 10-Yr Growth
+              </span>
+            </div>
+
+            <!-- Estimated Salary Box -->
+            <div class="rounded-2xl p-4 bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 border border-emerald-200/80 mb-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                  Estimated Annual Salary
+                </span>
+                <span id="salaryRangeText" class="font-display text-xl sm:text-2xl font-bold text-emerald-700">
+                  $95,000 – $155,000 / year
+                </span>
+              </div>
+              <p id="salaryNoteText" class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                Entry-level roles start competitively, with senior robotics leads and R&amp;D specialists earning top global packages plus bonuses.
+              </p>
+            </div>
+
+            <!-- Main Responsibilities List -->
+            <div>
+              <h4 class="font-display text-base sm:text-lg font-bold text-slate-800 mb-2.5 flex items-center gap-2">
+                <span>📋</span>
+                <span>Main Responsibilities</span>
+              </h4>
+              <ul id="responsibilitiesList" class="space-y-2.5 text-xs sm:text-sm text-slate-700"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS: 10 BLOCK D SKILLS, 10 BLOCK D INTERESTS & CAREERS
+       ========================================================================= */
+    const SKILLS_LIST = [
+      { id: 'bilingual_fluency', label: 'Bilingual English Fluency', emoji: '🗣️' },
+      { id: 'argumentative_writing', label: 'Argumentative & Essay Writing', emoji: '✍️' },
+      { id: 'quantitative_reasoning', label: 'Quantitative & Math Logic', emoji: '🧮' },
+      { id: 'cross_cultural_comms', label: 'Cross-Cultural Communication', emoji: '🌏' },
+      { id: 'data_interpretation', label: 'Data & Chart Analysis', emoji: '📉' },
+      { id: 'editorial_editing', label: 'Editing & Proofreading', emoji: '📝' },
+      { id: 'debate_negotiation', label: 'Debate & Negotiation', emoji: '🎤' },
+      { id: 'economic_numeracy', label: 'Economic & Financial Math', emoji: '💹' },
+      { id: 'literary_analysis', label: 'Text & Context Analysis', emoji: '📖' },
+      { id: 'structured_problem_solving', label: 'Structured Problem Solving', emoji: '🧩' }
+    ];
+
+    const INTERESTS_LIST = [
+      { id: 'international_relations', label: 'International Relations', emoji: '🕊️' },
+      { id: 'global_media_journalism', label: 'Global Media & Journalism', emoji: '🗞️' },
+      { id: 'economics_finance', label: 'Economics & Finance', emoji: '🏦' },
+      { id: 'creative_writing_books', label: 'Creative Writing & Publishing', emoji: '📚' },
+      { id: 'international_trade', label: 'International Trade & Export', emoji: '🚢' },
+      { id: 'tesol_language_ed', label: 'English & Language Education', emoji: '🎓' },
+      { id: 'corporate_comms_pr', label: 'Corporate Comms & PR', emoji: '💼' },
+      { id: 'public_policy_law', label: 'Public Policy & Governance', emoji: '⚖️' },
+      { id: 'cultural_exchange_arts', label: 'Cultural Exchange & Events', emoji: '🎭' },
+      { id: 'esg_sustainability', label: 'ESG & Sustainable Strategy', emoji: '🌿' }
+    ];
+
+    const FUTURE_CAREERS = [
+      {
+        id: 'ai_robotics_engineer',
+        title: 'Bilingual AI & Prompt Strategist',
+        category: 'Language Tech & Analytics',
+        emoji: '🤖',
+        tagline: 'Combining English precision, structured logic, and text evaluation to guide intelligent language systems.',
+        salaryRange: '$92,000 – $152,000 / year',
+        growthBadge: '📈 +24% 10-Yr Growth',
+        salaryNote: 'Strong global tech & AI product compensation with bonuses for bilingual accuracy and structured evaluation.',
+        competitionLabel: 'Moderate–High Competition',
+        competitionPercent: 72,
+        competitionSummary: 'Growing demand for Block D thinkers who pair sharp English & writing with logical reasoning and data checks.',
+        skillWeights: { quantitative_reasoning: 3, bilingual_fluency: 3, literary_analysis: 2, data_interpretation: 2, structured_problem_solving: 2 },
+        interestWeights: { tesol_language_ed: 3, economics_finance: 2, creative_writing_books: 2, corporate_comms_pr: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #dbeafe 0%, #e0e7ff 52%, #cffafe 100%)',
+          accentColor: '#4f46e5',
+          propIcons: ['🤖', '🌏', '💡', '📉'],
+          outfitPrimary: '#2563eb',
+          outfitSecondary: '#06b6d4',
+          gearType: 'robot_visor'
+        },
+        speechLines: [
+          'Hi! As a Bilingual AI & Prompt Strategist, I pair clear English and logic to make smart tools accurate!',
+          'Block D strengths in English, reading analysis, and structured reasoning shine in modern AI teams!',
+          'Tap my floating icons or press "Demo Skill" to see how language & logic work together!'
+        ],
+        responsibilities: [
+          'Design, test, and refine prompts, evaluation rubrics, and bilingual workflows for language AI.',
+          'Analyze response quality, edge cases, and logic consistency across diverse scenarios.',
+          'Collaborate with engineers and linguists to improve clarity, tone, and reliability.',
+          'Document guidelines and best practices for teams adopting new digital tools.'
+        ]
+      },
+      {
+        id: 'sustainable_urban_architect',
+        title: 'Sustainable Policy & ESG Analyst',
+        category: 'Public Policy & Green Strategy',
+        emoji: '🏙️',
+        tagline: 'Crafting clear policy briefs, economic assessments, and sustainability plans for modern organizations.',
+        salaryRange: '$80,000 – $132,000 / year',
+        growthBadge: '🌱 +18% Policy Growth',
+        salaryNote: 'Competitive policy, sustainability consulting, and corporate ESG compensation with project incentives.',
+        competitionLabel: 'Moderate Competition',
+        competitionPercent: 60,
+        competitionSummary: 'Rising ESG and policy standards create strong roles for writers who also read economic and statistical data.',
+        skillWeights: { argumentative_writing: 3, economic_numeracy: 2, literary_analysis: 2, debate_negotiation: 2, structured_problem_solving: 1 },
+        interestWeights: { esg_sustainability: 4, public_policy_law: 3, international_trade: 1, international_relations: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #e0f2fe 0%, #dcfce7 58%, #bbf7d0 100%)',
+          accentColor: '#059669',
+          propIcons: ['🌿', '⚖️', '📄', '🏙️'],
+          outfitPrimary: '#0d9488',
+          outfitSecondary: '#84cc16',
+          gearType: 'blueprint_glasses'
+        },
+        speechLines: [
+          'Welcome! I write policy briefs and sustainability strategies that turn data into practical action!',
+          'Clear writing and numerical evidence make complex policy goals easy to implement.',
+          'Together we can support greener, better-governed communities!'
+        ],
+        responsibilities: [
+          'Draft policy briefs, ESG reports, and strategic proposals on sustainable initiatives.',
+          'Evaluate economic data, regulations, and stakeholder input to recommend balanced solutions.',
+          'Present clear findings to policy teams, partner organizations, and leadership.',
+          'Track sustainability indicators and report progress against clear milestones.'
+        ]
+      },
+      {
+        id: 'interactive_xr_game_designer',
+        title: 'Editorial & Interactive Story Producer',
+        category: 'Publishing, Media & Narrative',
+        emoji: '🕶️',
+        tagline: 'Shaping compelling stories, editorial series, and interactive narratives across digital and print media.',
+        salaryRange: '$76,000 – $130,000 / year',
+        growthBadge: '🎮 +20% Media Growth',
+        salaryNote: 'Creative media and publishing compensation with project bonuses and multi-platform opportunities.',
+        competitionLabel: 'High Competition',
+        competitionPercent: 80,
+        competitionSummary: 'Creative media is competitive—strong writing, sharp editing, and engaging pacing help your work stand out.',
+        skillWeights: { argumentative_writing: 3, editorial_editing: 3, literary_analysis: 2, bilingual_fluency: 2, debate_negotiation: 1 },
+        interestWeights: { creative_writing_books: 4, cultural_exchange_arts: 3, global_media_journalism: 2 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #ede9fe 0%, #fae8ff 52%, #e0f2fe 100%)',
+          accentColor: '#9333ea',
+          propIcons: ['✍️', '🎭', '✨', '📚'],
+          outfitPrimary: '#7c3aed',
+          outfitSecondary: '#ec4899',
+          gearType: 'vr_headset'
+        },
+        speechLines: [
+          'Hey there! I craft rich stories and interactive narratives that keep readers hooked from start to finish!',
+          'Literature and sharp editing give every story rhythm, clarity, and memorable voice.',
+          'Great storytelling connects ideas and emotions across cultures!'
+        ],
+        responsibilities: [
+          'Write and edit stories, scripts, essays, and interactive narrative branches.',
+          'Refine structure, tone, and clarity through careful developmental and copy editing.',
+          'Collaborate with editors, designers, and producers on multi-part series.',
+          'Maintain consistency across characters, themes, and editorial schedules.'
+        ]
+      },
+      {
+        id: 'bio_health_data_scientist',
+        title: 'Quantitative Research & Insights Analyst',
+        category: 'Research, Statistics & Insights',
+        emoji: '🔬',
+        tagline: 'Turning statistical trends, research studies, and clear written insights into smart strategic decisions.',
+        salaryRange: '$88,000 – $144,000 / year',
+        growthBadge: '🩺 +22% Analytics Growth',
+        salaryNote: 'Strong analytical pay across research institutes, consulting firms, and strategic planning teams.',
+        competitionLabel: 'Moderate Competition',
+        competitionPercent: 62,
+        competitionSummary: 'Pairing Math & data skills with strong written communication bridges technical analysis and real decisions.',
+        skillWeights: { data_interpretation: 3, quantitative_reasoning: 3, literary_analysis: 2, argumentative_writing: 2 },
+        interestWeights: { esg_sustainability: 3, public_policy_law: 2, tesol_language_ed: 2, international_trade: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 52%, #ccfbf1 100%)',
+          accentColor: '#0284c7',
+          propIcons: ['📉', '🧮', '📄', '💚'],
+          outfitPrimary: '#0284c7',
+          outfitSecondary: '#14b8a6',
+          gearType: 'lab_coat_goggles'
+        },
+        speechLines: [
+          'Hello! I analyze quantitative data and write clear research reports that guide smart decisions!',
+          'Math gives us rigor, while strong writing explains what the numbers mean for real people.',
+          'Solid evidence turns complex questions into clear answers!'
+        ],
+        responsibilities: [
+          'Analyze quantitative datasets, charts, and research findings to uncover key trends.',
+          'Write clear, well-structured reports and briefings for decision-makers.',
+          'Check data accuracy, sources, and logical consistency before publication.',
+          'Partner with research and strategy teams to turn insights into next steps.'
+        ]
+      },
+      {
+        id: 'creative_brand_storyteller',
+        title: 'Global PR & Communications Specialist',
+        category: 'PR, Media & Brand Strategy',
+        emoji: '🎤',
+        tagline: 'Leading bilingual media outreach, brand messaging, and public communications for global audiences.',
+        salaryRange: '$75,000 – $132,000 / year',
+        growthBadge: '🌍 +17% Comms Growth',
+        salaryNote: 'Dynamic agency and corporate communications roles with campaign bonuses and global exposure.',
+        competitionLabel: 'High Competition',
+        competitionPercent: 78,
+        competitionSummary: 'Communications attracts lively communicators—bilingual fluency, persuasive writing, and poise stand out.',
+        skillWeights: { cross_cultural_comms: 3, bilingual_fluency: 3, debate_negotiation: 2, argumentative_writing: 2, editorial_editing: 2 },
+        interestWeights: { corporate_comms_pr: 4, global_media_journalism: 3, international_relations: 2, cultural_exchange_arts: 2 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #fce7f3 0%, #fef3c7 52%, #e0e7ff 100%)',
+          accentColor: '#db2777',
+          propIcons: ['🎤', '🗞️', '🌏', '💼'],
+          outfitPrimary: '#e11d48',
+          outfitSecondary: '#f59e0b',
+          gearType: 'creator_mic'
+        },
+        speechLines: [
+          'Hi everyone! I craft bilingual PR stories and campaigns that build trust with audiences worldwide!',
+          'Strong writing, speaking, and cultural awareness are essential Block D strengths in media.',
+          'The right message at the right moment builds lasting reputation!'
+        ],
+        responsibilities: [
+          'Write press releases, media pitches, speeches, and brand stories in English and Vietnamese.',
+          'Coordinate media relations, public announcements, and cross-cultural campaigns.',
+          'Edit communications materials so tone and key messages stay consistent.',
+          'Track audience reception and refine messaging strategies over time.'
+        ]
+      },
+      {
+        id: 'space_systems_explorer',
+        title: 'International Relations & Trade Advisor',
+        category: 'Diplomacy & Global Trade',
+        emoji: '🚀',
+        tagline: 'Supporting cross-border partnerships, trade agreements, and diplomatic briefings across global markets.',
+        salaryRange: '$90,000 – $148,000 / year',
+        growthBadge: '🌐 +19% Global Affairs Growth',
+        salaryNote: 'Rewarding diplomatic, international trade, and global advisory career paths.',
+        competitionLabel: 'High Competition',
+        competitionPercent: 79,
+        competitionSummary: 'Global affairs and trade are competitive—fluent English, careful reading, and negotiation skills are vital.',
+        skillWeights: { bilingual_fluency: 3, cross_cultural_comms: 3, literary_analysis: 2, debate_negotiation: 3, quantitative_reasoning: 1 },
+        interestWeights: { international_relations: 4, public_policy_law: 3, international_trade: 3, esg_sustainability: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%)',
+          accentColor: '#38bdf8',
+          propIcons: ['🕊️', '🌏', '⚖️', '🚢'],
+          outfitPrimary: '#1d4ed8',
+          outfitSecondary: '#38bdf8',
+          gearType: 'space_visor',
+          darkModeBg: true
+        },
+        speechLines: [
+          'Greetings! I analyze international agreements and global trade partnerships across cultures!',
+          'Language mastery and careful reading help partners build mutual trust.',
+          'Block D skills open doors to global diplomacy and international trade!'
+        ],
+        responsibilities: [
+          'Review international agreements, trade rules, and cross-border policy developments.',
+          'Prepare concise bilingual briefings, summaries, and negotiation talking points.',
+          'Support constructive communication across diverse cultural and institutional teams.',
+          'Monitor global market and diplomatic trends affecting partner strategy.'
+        ]
+      },
+      {
+        id: 'green_fintech_venture_lead',
+        title: 'Financial & Business Strategy Analyst',
+        category: 'Economics, Finance & Trade',
+        emoji: '💼',
+        tagline: 'Combining economic numeracy, financial analysis, and clear presentation to evaluate business opportunities.',
+        salaryRange: '$88,000 – $150,000 / year',
+        growthBadge: '💹 +21% Finance Growth',
+        salaryNote: 'Strong finance and strategy compensation with performance bonuses and leadership tracks.',
+        competitionLabel: 'Moderate–High Competition',
+        competitionPercent: 75,
+        competitionSummary: 'Finance and business strategy reward solid math/economic logic paired with clear English reporting.',
+        skillWeights: { economic_numeracy: 3, quantitative_reasoning: 3, data_interpretation: 2, debate_negotiation: 2, bilingual_fluency: 2 },
+        interestWeights: { economics_finance: 4, international_trade: 3, esg_sustainability: 2, public_policy_law: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #eff6ff 0%, #f0fdf4 55%, #fef9c3 100%)',
+          accentColor: '#2563eb',
+          propIcons: ['💹', '💼', '📉', '🚢'],
+          outfitPrimary: '#1e3a8a',
+          outfitSecondary: '#10b981',
+          gearType: 'smart_glasses'
+        },
+        speechLines: [
+          'Hi! I combine Block D math and economic insight with clear communication to evaluate business plans!',
+          'Strong numbers and clear presentation help teams make confident financial decisions.',
+          'Thoughtful analysis turns market opportunities into sustainable growth!'
+        ],
+        responsibilities: [
+          'Build financial models, market comparisons, and performance forecasts from quantitative data.',
+          'Assess business risks, costs, and growth potential for new initiatives.',
+          'Present clear analytical summaries and recommendations in English and Vietnamese.',
+          'Collaborate with strategy, finance, and operations teams to track key metrics.'
+        ]
+      },
+      {
+        id: 'bilingual_tesol_curriculum_lead',
+        title: 'Bilingual Curriculum & EdTech Designer',
+        category: 'Language Education & Learning',
+        emoji: '🎓',
+        tagline: 'Designing engaging English lessons, reading materials, and interactive learning experiences for students.',
+        salaryRange: '$72,000 – $124,000 / year',
+        growthBadge: '📚 +16% EdTech Growth',
+        salaryNote: 'Steady education and EdTech compensation with curriculum development and workshop opportunities.',
+        competitionLabel: 'Moderate Competition',
+        competitionPercent: 58,
+        competitionSummary: 'Schools and learning platforms value clear communicators who make grammar, reading, and speaking accessible.',
+        skillWeights: { bilingual_fluency: 3, literary_analysis: 2, editorial_editing: 2, cross_cultural_comms: 2, structured_problem_solving: 2 },
+        interestWeights: { tesol_language_ed: 4, creative_writing_books: 3, cultural_exchange_arts: 2, global_media_journalism: 1 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #fef3c7 0%, #e0e7ff 55%, #dcfce7 100%)',
+          accentColor: '#d97706',
+          propIcons: ['🎓', '📖', '✍️', '🌟'],
+          outfitPrimary: '#b45309',
+          outfitSecondary: '#6366f1',
+          gearType: 'smart_glasses'
+        },
+        speechLines: [
+          'Hello! I design clear, lively English lessons and learning materials that make studying enjoyable!',
+          'Strong reading comprehension and clear writing help learners build confidence step by step.',
+          'Great teaching turns challenging topics into lightbulb moments!'
+        ],
+        responsibilities: [
+          'Create lesson plans, reading passages, practice activities, and learning guides in English.',
+          'Review and edit educational content for accuracy, clarity, and age-appropriate tone.',
+          'Gather learner feedback to refine activities and improve comprehension outcomes.',
+          'Collaborate with educators and media creators on digital learning resources.'
+        ]
+      },
+      {
+        id: 'cultural_diplomacy_event_producer',
+        title: 'Cultural Exchange & Forum Producer',
+        category: 'Culture, Events & Global Forums',
+        emoji: '🎭',
+        tagline: 'Organizing international youth forums, cultural festivals, and bilingual programs that bridge communities.',
+        salaryRange: '$74,000 – $128,000 / year',
+        growthBadge: '🎭 +18% Events & Culture',
+        salaryNote: 'Project-based and organizational roles with event incentives and international networking.',
+        competitionLabel: 'Moderate–High Competition',
+        competitionPercent: 70,
+        competitionSummary: 'Event and cultural roles reward organized planners who speak confidently across languages and cultures.',
+        skillWeights: { cross_cultural_comms: 3, debate_negotiation: 2, structured_problem_solving: 3, bilingual_fluency: 2, editorial_editing: 1 },
+        interestWeights: { cultural_exchange_arts: 4, international_relations: 3, corporate_comms_pr: 2, global_media_journalism: 2 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #fae8ff 0%, #ffe4e6 55%, #e0f2fe 100%)',
+          accentColor: '#c026d3',
+          propIcons: ['🎭', '🕊️', '🎤', '✨'],
+          outfitPrimary: '#a21caf',
+          outfitSecondary: '#f43f5e',
+          gearType: 'creator_mic'
+        },
+        speechLines: [
+          'Welcome! I plan bilingual cultural exchanges and youth forums that bring diverse voices together!',
+          'Careful planning and respectful communication keep every event running smoothly.',
+          'Shared culture and conversation build lasting friendships across borders!'
+        ],
+        responsibilities: [
+          'Plan schedules, programs, and bilingual scripts for cultural exchanges and forums.',
+          'Coordinate with speakers, performers, venues, and partner organizations.',
+          'Solve logistics and schedule adjustments calmly during live events.',
+          'Summarize event highlights and feedback for future programs.'
+        ]
+      },
+      {
+        id: 'investigative_policy_journalist',
+        title: 'Policy & Investigative Journalist',
+        category: 'Journalism, Research & Public Affairs',
+        emoji: '🗞️',
+        tagline: 'Researching public records, interviewing sources, and writing accurate reports on society and policy.',
+        salaryRange: '$73,000 – $126,000 / year',
+        growthBadge: '🗞️ +15% Digital Media',
+        salaryNote: 'Editorial salaries and investigative grants/fellowships across digital publications and newsrooms.',
+        competitionLabel: 'High Competition',
+        competitionPercent: 77,
+        competitionSummary: 'Journalism is competitive—thorough fact-checking, sharp questioning, and clear writing set reporters apart.',
+        skillWeights: { literary_analysis: 3, argumentative_writing: 3, editorial_editing: 2, data_interpretation: 2, debate_negotiation: 2 },
+        interestWeights: { global_media_journalism: 4, public_policy_law: 3, international_relations: 2, esg_sustainability: 2 },
+        sceneTheme: {
+          bgGradient: 'linear-gradient(180deg, #f1f5f9 0%, #e0f2fe 55%, #fef9c3 100%)',
+          accentColor: '#0f172a',
+          propIcons: ['🗞️', '⚖️', '📉', '📝'],
+          outfitPrimary: '#334155',
+          outfitSecondary: '#0284c7',
+          gearType: 'blueprint_glasses'
+        },
+        speechLines: [
+          'Hi! I investigate public issues, check data carefully, and write fair, clear stories for readers!',
+          'Reading between the lines and verifying facts are essential for trustworthy reporting.',
+          'Clear, accurate reporting helps communities understand what matters most!'
+        ],
+        responsibilities: [
+          'Research public documents, reports, and data to uncover well-supported stories.',
+          'Conduct interviews and verify facts, quotes, and statistics before publishing.',
+          'Write clear, engaging articles or features tailored to digital and print readers.',
+          'Work closely with editors to refine structure, accuracy, and fairness.'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & SAFE TRANSITION GUARDS
+       ========================================================================= */
+    const state = {
+      currentStage: 1,
+      unlockedStage: 1,
+      studentSkin: 'male', // 'male' | 'female'
+      selectedSkills: new Set(),
+      selectedInterests: new Set(),
+      autoAdvanceTimer: null,
+      speechIndex: 0,
+      currentCareer: null,
+      stage1ActionTimer: null,
+      stage3ActionTimer: null,
+      stage1Expr: 'happy',
+      stage1WaveClass: '',
+      stage3Expr: 'happy',
+      stage3WaveClass: ''
+    };
+
+    let toastTimeout = null;
+
+    function showFeedbackToast(message) {
+      const toast = document.getElementById('feedbackToast');
+      const text = document.getElementById('feedbackText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function hideFeedbackToast() {
+      const toast = document.getElementById('feedbackToast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function clearPendingAutoAdvance() {
+      if (state.autoAdvanceTimer) {
+        clearTimeout(state.autoAdvanceTimer);
+        state.autoAdvanceTimer = null;
+      }
+    }
+
+    let expressionResetTimer = null;
+
+    function scheduleExpressionReset(renderFn) {
+      if (expressionResetTimer) {
+        clearTimeout(expressionResetTimer);
+      }
+      expressionResetTimer = setTimeout(() => {
+        expressionResetTimer = null;
+        renderFn({ expression: 'happy', armWaveClass: '', lockedExpression: false });
+      }, 1550);
+    }
+
+    /* =========================================================================
+       SVG CHARACTER RIGS: CHIBI STYLE INSPIRED BY REFERENCE + HAIR & EXPRESSIONS
+       ========================================================================= */
+    function renderChibiFaceAndMouth(expression, hairColor, blushColor, isCareer = false, secondaryColor = '#38bdf8') {
+      const expr = expression || 'happy';
+
+      // Eyes: vertical pill/oval chibi eyes with blink animation, or happy arcs / excited sparkles
+      let eyesMarkup = '';
+      if (expr === 'cheer') {
+        eyesMarkup = `
+          <g class="eye-blink">
+            <path d="M155 98 Q163 87 171 98" fill="none" stroke="#1e1b18" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M189 98 Q197 87 205 98" fill="none" stroke="#1e1b18" stroke-width="3.6" stroke-linecap="round" />
+          </g>
+        `;
+      } else if (expr === 'surprised' || expr === 'excited') {
+        eyesMarkup = `
+          <g class="eye-blink">
+            <ellipse cx="163" cy="96" rx="7.5" ry="9" fill="#1e1b18" />
+            <circle cx="160.5" cy="92.5" r="2.8" fill="#ffffff" />
+            <circle cx="165.5" cy="98.5" r="1.3" fill="#ffffff" />
+            <ellipse cx="197" cy="96" rx="7.5" ry="9" fill="#1e1b18" />
+            <circle cx="194.5" cy="92.5" r="2.8" fill="#ffffff" />
+            <circle cx="199.5" cy="98.5" r="1.3" fill="#ffffff" />
+          </g>
+        `;
+      } else if (expr === 'focused') {
+        eyesMarkup = `
+          <g class="eye-blink">
+            <ellipse cx="163" cy="97" rx="6.5" ry="7.2" fill="#1e1b18" />
+            <circle cx="161" cy="94.5" r="2.2" fill="#ffffff" />
+            <ellipse cx="197" cy="97" rx="6.5" ry="7.2" fill="#1e1b18" />
+            <circle cx="195" cy="94.5" r="2.2" fill="#ffffff" />
+          </g>
+        `;
+      } else {
+        // Default 'happy' matching the soft vertical chibi eyes in the reference image
+        eyesMarkup = `
+          <g class="eye-blink">
+            <ellipse cx="163" cy="97" rx="6.2" ry="8.5" fill="#1e1b18" />
+            <circle cx="161" cy="94" r="2.1" fill="#ffffff" />
+            <ellipse cx="197" cy="97" rx="6.2" ry="8.5" fill="#1e1b18" />
+            <circle cx="195" cy="94" r="2.1" fill="#ffffff" />
+          </g>
+        `;
+      }
+
+      // Eyebrows synchronized with expression
+      let browsMarkup = '';
+      if (expr === 'cheer' || expr === 'excited') {
+        browsMarkup = `
+          <path d="M155 82 Q163 76 170 81" fill="none" stroke="${hairColor}" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+          <path d="M190 81 Q197 76 205 82" fill="none" stroke="${hairColor}" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+        `;
+      } else if (expr === 'focused') {
+        browsMarkup = `
+          <path d="M155 83 L170 86" fill="none" stroke="${hairColor}" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+          <path d="M205 83 L190 86" fill="none" stroke="${hairColor}" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+        `;
+      } else {
+        browsMarkup = `
+          <path d="M156 83 Q163 80 170 83" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M190 83 Q197 80 204 83" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+        `;
+      }
+
+      // Mouth synchronized with expression
+      let mouthMarkup = '';
+      if (expr === 'cheer' || expr === 'excited') {
+        mouthMarkup = `
+          <path d="M170 113 Q180 126 190 113 Q180 116 170 113 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2" stroke-linejoin="round" />
+        `;
+      } else if (expr === 'surprised') {
+        mouthMarkup = `
+          <ellipse cx="180" cy="115" rx="5.5" ry="7" fill="#fb7185" stroke="#9f1239" stroke-width="2" />
+        `;
+      } else if (expr === 'focused') {
+        mouthMarkup = `
+          <path d="M173 115 Q180 113 187 115" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round" />
+        `;
+      } else {
+        // Gentle cute smile
+        mouthMarkup = `
+          <path d="M172 113 Q180 120 188 113" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round" />
+        `;
+      }
+
+      const cheekGlow = (expr === 'cheer' || expr === 'excited') ? '0.78' : '0.58';
+
+      return `
+        <!-- Soft rosy cheeks inspired by reference image -->
+        <ellipse cx="154" cy="108" rx="9" ry="5.2" fill="${blushColor}" opacity="${cheekGlow}" />
+        <ellipse cx="206" cy="108" rx="9" ry="5.2" fill="${blushColor}" opacity="${cheekGlow}" />
+        ${browsMarkup}
+        ${eyesMarkup}
+        ${mouthMarkup}
+        ${isCareer && (expr === 'cheer' || expr === 'excited') ? `
+          <text x="132" y="70" font-size="14" fill="${secondaryColor}">✦</text>
+          <text x="216" y="70" font-size="14" fill="${secondaryColor}">✦</text>
+        ` : ''}
+      `;
+    }
+
+    function renderStudentSvg(gender, options = {}) {
+      const {
+        withBackpack = true,
+        expression = 'happy',
+        armWaveClass = ''
+      } = options;
+
+      const isFemale = gender === 'female';
+      const hairColor = isFemale ? '#5c3419' : '#26211d';
+      const hairHighlight = isFemale ? '#8b542f' : '#4b433c';
+      const skinTone = '#fff6ec';
+      const outlineSoft = '#a9714b';
+      const blushColor = '#f7a594';
+      const uniformNavy = '#1e3a8a';
+
+      return `
+        <svg viewBox="0 0 360 330" class="w-full h-full overflow-visible" aria-hidden="true">
+          <g class="char-breathing">
+            <g class="char-sway">
+              <!-- Optional School Backpack -->
+              ${withBackpack ? `
+                <g class="float-slow" style="animation-duration: 4.5s;">
+                  <rect x="206" y="160" width="52" height="72" rx="18" fill="${isFemale ? '#f472b6' : '#38bdf8'}" stroke="${outlineSoft}" stroke-width="2.4" />
+                  <rect x="214" y="192" width="36" height="25" rx="9" fill="#ffffff" fill-opacity="0.35" />
+                  <path d="M215 160 V152 C215 147 247 147 247 152 V160" fill="none" stroke="${outlineSoft}" stroke-width="4.5" stroke-linecap="round" />
+                </g>
+              ` : ''}
+
+              <!-- Chibi Legs -->
+              <g>
+                <rect x="154" y="240" width="19" height="54" rx="9.5" fill="${uniformNavy}" stroke="${outlineSoft}" stroke-width="2.2" />
+                <ellipse cx="162" cy="296" rx="14.5" ry="7" fill="#292524" stroke="${outlineSoft}" stroke-width="2" />
+                <rect x="187" y="240" width="19" height="54" rx="9.5" fill="${uniformNavy}" stroke="${outlineSoft}" stroke-width="2.2" />
+                <ellipse cx="198" cy="296" rx="14.5" ry="7" fill="#292524" stroke="${outlineSoft}" stroke-width="2" />
+              </g>
+
+              <!-- Lower Uniform (Pleated Skirt for Female / Trousers for Male) -->
+              ${isFemale ? `
+                <path d="M144 206 L216 206 L225 246 Q180 254 135 246 Z" fill="${uniformNavy}" stroke="${outlineSoft}" stroke-width="2.4" stroke-linejoin="round" />
+                <line x1="162" y1="208" x2="158" y2="246" stroke="#60a5fa" stroke-width="2" opacity="0.55" />
+                <line x1="180" y1="208" x2="180" y2="248" stroke="#60a5fa" stroke-width="2" opacity="0.55" />
+                <line x1="198" y1="208" x2="202" y2="246" stroke="#60a5fa" stroke-width="2" opacity="0.55" />
+              ` : `
+                <rect x="148" y="206" width="64" height="40" rx="12" fill="${uniformNavy}" stroke="${outlineSoft}" stroke-width="2.4" />
+                <line x1="180" y1="208" x2="180" y2="244" stroke="#172554" stroke-width="2.4" />
+              `}
+
+              <!-- Torso: Crisp White TM2 School Shirt / Blouse with soft warm outline -->
+              <rect x="144" y="150" width="72" height="60" rx="20" fill="#ffffff" stroke="${outlineSoft}" stroke-width="2.5" />
+              <path d="M165 150 L180 166 L195 150" fill="none" stroke="${outlineSoft}" stroke-width="2.2" stroke-linejoin="round" />
+
+              <!-- Tie (Male) or Cute Ribbon (Female) -->
+              ${isFemale ? `
+                <path d="M180 164 L168 158 L170 171 Z" fill="#f472b6" stroke="${outlineSoft}" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M180 164 L192 158 L190 171 Z" fill="#f472b6" stroke="${outlineSoft}" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="180" cy="164" r="4.5" fill="#db2777" />
+                <path d="M178 168 L175 182 L180 179 L185 182 L182 168 Z" fill="#f472b6" />
+              ` : `
+                <polygon points="180,164 174,172 176,195 180,200 184,195 186,172" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5" />
+                <polygon points="175,162 185,162 183,169 177,169" fill="#1d4ed8" />
+              `}
+
+              <!-- Thanh Mien 2 High School Emblem Badge on Chest -->
+              <g transform="translate(153, 170)">
+                <path d="M7.5 0 L15 2.8 V8.5 C15 12.8 11.8 15.6 7.5 16.5 C3.2 15.6 0 12.8 0 8.5 V2.8 Z" fill="url(#tm2ChestGrad)" />
+                <circle cx="7.5" cy="7.2" r="2.8" fill="#ffffff" />
+                <defs>
+                  <linearGradient id="tm2ChestGrad" x1="0" y1="0" x2="15" y2="17" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0284c7" />
+                    <stop offset="1" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+              </g>
+
+              <!-- Left Arm (Interactive Wave Arm) -->
+              <g class="${armWaveClass}">
+                <path d="M144 158 Q121 175 117 198" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" />
+                <path d="M144 158 Q121 175 117 198" fill="none" stroke="${outlineSoft}" stroke-width="2.4" stroke-linecap="round" opacity="0.45" />
+                <circle cx="116" cy="202" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+              </g>
+
+              <!-- Right Arm -->
+              <g>
+                <path d="M216 158 Q239 175 243 198" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" />
+                <circle cx="244" cy="202" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+              </g>
+
+              <!-- Short Cute Neck -->
+              <rect x="171" y="133" width="18" height="19" rx="9" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+
+              <!-- Head & Hair Group (Cohesive, non-clipping layers) -->
+              <g class="hair-sway">
+                <!-- 1. Back Hair Volume (Female only, cleanly tucked behind head & above shoulders) -->
+                ${isFemale ? `
+                  <path d="M135 84 C131 118 133 154 144 176 Q180 184 216 176 C227 154 229 118 225 84 C216 54 144 54 135 84 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M148 96 C145 124 147 148 154 166" fill="none" stroke="${hairHighlight}" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+                ` : ''}
+
+                <!-- 2. Rounded Chibi Head & Rounded Ears (matching reference image) -->
+                <circle cx="137" cy="99" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.5" />
+                <circle cx="223" cy="99" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.5" />
+                <rect x="140" y="52" width="80" height="86" rx="40" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.8" />
+
+                <!-- 3. Face Expression & Rosy Cheeks -->
+                ${renderChibiFaceAndMouth(expression, hairColor, blushColor, false)}
+
+                <!-- 4. Front Bangs & Crown Hair (cleanly hugging forehead without detaching) -->
+                ${isFemale ? `
+                  <path d="M140 82 C141 50 160 44 180 44 C200 44 219 50 220 82 C209 70 196 67 184 79 C175 68 156 69 140 82 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M142 81 C139 98 140 114 145 126" fill="none" stroke="${hairColor}" stroke-width="7.5" stroke-linecap="round" />
+                  <path d="M218 81 C221 98 220 114 215 126" fill="none" stroke="${hairColor}" stroke-width="7.5" stroke-linecap="round" />
+                ` : `
+                  <path d="M140 82 C141 48 160 43 180 43 C200 43 219 48 220 82 C210 71 198 68 186 75 C175 67 156 69 140 82 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M158 55 Q180 48 202 55" fill="none" stroke="${hairHighlight}" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+                `}
+              </g>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCareerCharacterSvg(gender, career, options = {}) {
+      const { expression = 'happy', armWaveClass = '' } = options;
+      const isFemale = gender === 'female';
+      const hairColor = isFemale ? '#5c3419' : '#26211d';
+      const hairHighlight = isFemale ? '#8b542f' : '#4b433c';
+      const skinTone = '#fff6ec';
+      const outlineSoft = '#a9714b';
+      const blushColor = '#f7a594';
+      const primary = career.sceneTheme.outfitPrimary;
+      const secondary = career.sceneTheme.outfitSecondary;
+      const gearType = career.sceneTheme.gearType;
+
+      return `
+        <svg viewBox="0 0 360 330" class="w-full h-full overflow-visible" aria-hidden="true">
+          <g class="char-breathing">
+            <g class="char-sway">
+              <!-- Future Career Jetpack / Holo-Pack -->
+              <g class="float-slow" style="animation-duration: 4s;">
+                <rect x="206" y="156" width="50" height="70" rx="18" fill="${secondary}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.2" />
+                <circle cx="231" cy="184" r="10.5" fill="#ffffff" fill-opacity="0.35" />
+                <circle cx="231" cy="184" r="4.5" fill="#ffffff" />
+                <path d="M222 226 L226 242 M240 226 L236 242" stroke="${secondary}" stroke-width="4" stroke-linecap="round" />
+              </g>
+
+              <!-- Chibi Legs & Futuristic Boots -->
+              <g>
+                <rect x="154" y="240" width="19" height="52" rx="9.5" fill="#292524" stroke="${outlineSoft}" stroke-width="2.2" />
+                <path d="M146 286 H175 L178 300 H144 Z" rx="6" fill="${primary}" stroke="${outlineSoft}" stroke-width="2" />
+                <rect x="187" y="240" width="19" height="52" rx="9.5" fill="#292524" stroke="${outlineSoft}" stroke-width="2.2" />
+                <path d="M185 286 H214 L216 300 H182 Z" rx="6" fill="${primary}" stroke="${outlineSoft}" stroke-width="2" />
+              </g>
+
+              <!-- Futuristic Suit / Career Attire Torso -->
+              <rect x="142" y="148" width="76" height="94" rx="22" fill="${primary}" stroke="${outlineSoft}" stroke-width="2.5" />
+              <path d="M180 150 L180 240" stroke="${secondary}" stroke-width="5" opacity="0.85" />
+              <circle cx="162" cy="175" r="10" fill="#ffffff" fill-opacity="0.92" />
+              <text x="162" y="179" text-anchor="middle" font-size="11">${career.emoji}</text>
+
+              <!-- Left Arm (Interactive Wave Arm + Career Gadget) -->
+              <g class="${armWaveClass}">
+                <path d="M143 158 Q118 175 112 198" fill="none" stroke="${primary}" stroke-width="15" stroke-linecap="round" />
+                <circle cx="111" cy="202" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+                <circle cx="104" cy="196" r="6" fill="${secondary}" class="float-fast" />
+              </g>
+
+              <!-- Right Arm -->
+              <g>
+                <path d="M217 158 Q242 175 248 198" fill="none" stroke="${primary}" stroke-width="15" stroke-linecap="round" />
+                <circle cx="249" cy="202" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+              </g>
+
+              <!-- Short Cute Neck -->
+              <rect x="171" y="133" width="18" height="18" rx="9" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.2" />
+
+              <!-- Head & Hair Group (Cohesive, non-clipping layers) -->
+              <g class="hair-sway">
+                ${isFemale ? `
+                  <path d="M135 84 C131 118 133 154 144 176 Q180 184 216 176 C227 154 229 118 225 84 C216 54 144 54 135 84 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.4" stroke-linejoin="round" />
+                ` : ''}
+
+                <circle cx="137" cy="99" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.5" />
+                <circle cx="223" cy="99" r="8.5" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.5" />
+                <rect x="140" y="52" width="80" height="86" rx="40" fill="${skinTone}" stroke="${outlineSoft}" stroke-width="2.8" />
+
+                ${renderChibiFaceAndMouth(expression, hairColor, blushColor, true, secondary)}
+
+                ${isFemale ? `
+                  <path d="M140 82 C141 50 160 44 180 44 C200 44 219 50 220 82 C209 70 196 67 184 79 C175 68 156 69 140 82 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M142 81 C139 98 140 114 145 126" fill="none" stroke="${hairColor}" stroke-width="7.5" stroke-linecap="round" />
+                  <path d="M218 81 C221 98 220 114 215 126" fill="none" stroke="${hairColor}" stroke-width="7.5" stroke-linecap="round" />
+                ` : `
+                  <path d="M140 82 C141 48 160 43 180 43 C200 43 219 48 220 82 C210 71 198 68 186 75 C175 67 156 69 140 82 Z" fill="${hairColor}" stroke="${outlineSoft}" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M158 55 Q180 48 202 55" fill="none" stroke="${hairHighlight}" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+                `}
+
+                <!-- Career Headgear / Visor / Headset Accent -->
+                ${gearType === 'vr_headset' || gearType === 'robot_visor' || gearType === 'space_visor' ? `
+                  <rect x="144" y="65" width="72" height="15" rx="7.5" fill="${secondary}" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.5" />
+                  <line x1="153" y1="71" x2="173" y2="71" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                ` : gearType === 'creator_mic' ? `
+                  <path d="M139 92 C139 56 221 56 221 92" fill="none" stroke="${secondary}" stroke-width="3.8" />
+                  <path d="M140 104 Q143 121 164 119" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="166" cy="119" r="4" fill="${secondary}" />
+                ` : `
+                  <path d="M147 66 Q180 57 213 66" fill="none" stroke="${secondary}" stroke-width="3.8" stroke-linecap="round" />
+                  <circle cx="180" cy="61.5" r="4.8" fill="${secondary}" />
+                `}
+              </g>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       PARTICLE BURST HELPER (SPARKLES & CONFETTI)
+       ========================================================================= */
+    function spawnParticles(containerId, count = 14) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const glyphs = ['✨', '⭐', '🌸', '💫', '🎉', '💖'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle text-base sm:text-lg';
+        el.textContent = glyphs[i % glyphs.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 55 + Math.random() * 85;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 25;
+        el.style.left = '50%';
+        el.style.top = '52%';
+        el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    /* =========================================================================
+       CHIBI BASE RIG (MATCHING REFERENCE IMAGE_2D6840.PNG) + OUTFITS & HAIR
+       ========================================================================= */
+    function renderChibiDefs(prefix) {
+      return `
+        <defs>
+          <!-- Warm cream-to-soft-peach chibi skin gradient -->
+          <radialGradient id="${prefix}SkinGrad" cx="50%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="#fffdf9" />
+            <stop offset="68%" stop-color="#fff2e6" />
+            <stop offset="100%" stop-color="#f8d8c2" />
+          </radialGradient>
+          <!-- Soft rosy cheek blush gradient -->
+          <radialGradient id="${prefix}BlushGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff9999" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#ff9999" stop-opacity="0" />
+          </radialGradient>
+          <!-- Warm brown crayon-style outline filter -->
+          <filter id="${prefix}CrayonOutline" x="-12%" y="-12%" width="124%" height="124%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <!-- TM2 school badge gradient -->
+          <linearGradient id="${prefix}Tm2Badge" x1="0" y1="0" x2="18" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0284c7" />
+            <stop offset="100%" stop-color="#ec4899" />
+          </linearGradient>
+        </defs>
+      `;
+    }
+
+    function renderChibiExpression(expression = 'happy', hairColor = '#7c4a2d') {
+      // Valid expressions: 'happy' | 'cheer' | 'focused' | 'surprised'
+      const isCheer = expression === 'cheer';
+      const isFocused = expression === 'focused';
+      const isSurprised = expression === 'surprised';
+
+      const eyeRx = isSurprised ? 5.2 : 4.2;
+      const eyeRy = isSurprised ? 11.5 : isFocused ? 8.2 : 10.2;
+
+      let browsMarkup = '';
+      if (isCheer || isSurprised) {
+        browsMarkup = `
+          <path d="M153 114 Q159 109 165 113" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+          <path d="M195 113 Q201 109 207 114" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+        `;
+      } else if (isFocused) {
+        browsMarkup = `
+          <path d="M153 115 L165 118" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+          <path d="M207 115 L195 118" fill="none" stroke="${hairColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+        `;
+      }
+
+      let mouthMarkup = '';
+      if (isCheer) {
+        mouthMarkup = `
+          <path d="M174 142 Q180 153 186 142 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1.8" stroke-linejoin="round" />
+        `;
+      } else if (isSurprised) {
+        mouthMarkup = `
+          <ellipse cx="180" cy="144" rx="4.5" ry="5.5" fill="#fb7185" stroke="#9f1239" stroke-width="1.8" />
+        `;
+      } else if (isFocused) {
+        mouthMarkup = `
+          <path d="M175 144 Q180 142 185 144" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round" />
+        `;
+      } else {
+        mouthMarkup = `
+          <path d="M175 142 Q180 147 185 142" fill="none" stroke="#9f1239" stroke-width="2.1" stroke-linecap="round" />
+        `;
+      }
+
+      return `
+        <!-- Left Eye (vertical oval matching reference chibi eyes, clean blink transform) -->
+        <g class="chibi-eye-left">
+          <ellipse cx="159" cy="131" rx="${eyeRx}" ry="${eyeRy}" fill="#090d16" />
+          <circle cx="157.7" cy="127" r="1.5" fill="#ffffff" opacity="0.85" />
+        </g>
+        <!-- Right Eye -->
+        <g class="chibi-eye-right">
+          <ellipse cx="201" cy="131" rx="${eyeRx}" ry="${eyeRy}" fill="#090d16" />
+          <circle cx="199.7" cy="127" r="1.5" fill="#ffffff" opacity="0.85" />
+        </g>
+        ${browsMarkup}
+        ${mouthMarkup}
+      `;
+    }
+
+    function renderStudentSvg(gender, options = {}) {
+      const {
+        withBackpack = true,
+        expression = 'happy',
+        armWaveClass = ''
+      } = options;
+
+      const isFemale = gender === 'female';
+      const prefix = `stu_${gender}_${Math.random().toString(36).slice(2, 7)}`;
+      // Warm cocoa/chestnut for female, deep slate-brown for male to harmonize with crayon outline
+      const hairMain = isFemale ? '#6b3e26' : '#293241';
+      const hairShade = isFemale ? '#4e2b18' : '#18202c';
+      const hairSoft = isFemale ? '#8d5638' : '#475569';
+      const uniformNavy = '#1e3a8a';
+
+      return `
+        <svg viewBox="0 0 360 330" class="w-full h-full overflow-visible" aria-hidden="true">
+          ${renderChibiDefs(prefix)}
+
+          <g class="chibi-rig">
+            <g class="chibi-head-sway">
+              <!-- Z-Layer 0: Female Back Hair (sits cleanly behind head & shoulders, no gaps) -->
+              ${isFemale ? `
+                <g class="chibi-hair-sway" filter="url(#${prefix}CrayonOutline)">
+                  <path
+                    d="M124 106 C120 148 122 192 135 224 Q180 234 225 224 C238 192 240 148 236 106 C224 76 136 76 124 106 Z"
+                    fill="${hairShade}"
+                    stroke="${hairMain}"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              ` : ''}
+
+              <!-- Z-Layer 1: Optional Cute Chibi School Backpack -->
+              ${withBackpack ? `
+                <g class="float-slow" style="animation-duration: 4.5s;" filter="url(#${prefix}CrayonOutline)">
+                  <rect
+                    x="206"
+                    y="194"
+                    width="34"
+                    height="46"
+                    rx="13"
+                    fill="${isFemale ? '#f472b6' : '#38bdf8'}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                  />
+                  <rect x="213" y="216" width="20" height="14" rx="5" fill="#ffffff" fill-opacity="0.35" />
+                </g>
+              ` : ''}
+
+              <!-- Z-Layer 2: Compact Stubby Chibi Body & Legs (matching reference torso proportions) -->
+              <g filter="url(#${prefix}CrayonOutline)">
+                <!-- Stubby Legs -->
+                <rect x="159" y="246" width="15" height="32" rx="7" fill="${uniformNavy}" stroke="#8b5a3c" stroke-width="3" />
+                <ellipse cx="165" cy="280" rx="12" ry="5.5" fill="#1e293b" stroke="#8b5a3c" stroke-width="2.5" />
+
+                <rect x="186" y="246" width="15" height="32" rx="7" fill="${uniformNavy}" stroke="#8b5a3c" stroke-width="3" />
+                <ellipse cx="194" cy="280" rx="12" ry="5.5" fill="#1e293b" stroke="#8b5a3c" stroke-width="2.5" />
+
+                <!-- Lower Uniform: Pleated Navy Skirt (Female) or Neat Trousers (Male) -->
+                ${isFemale ? `
+                  <path
+                    d="M148 228 L212 228 L219 254 Q180 260 141 254 Z"
+                    fill="${uniformNavy}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <line x1="164" y1="229" x2="161" y2="255" stroke="#60a5fa" stroke-width="1.8" opacity="0.55" />
+                  <line x1="180" y1="229" x2="180" y2="256" stroke="#60a5fa" stroke-width="1.8" opacity="0.55" />
+                  <line x1="196" y1="229" x2="199" y2="255" stroke="#60a5fa" stroke-width="1.8" opacity="0.55" />
+                ` : `
+                  <rect
+                    x="151"
+                    y="228"
+                    width="58"
+                    height="24"
+                    rx="9"
+                    fill="${uniformNavy}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                  />
+                `}
+
+                <!-- Stubby Chibi Torso / TM2 White Shirt -->
+                <path
+                  d="M150 186 C146 196 146 218 151 232 L209 232 C214 218 214 196 210 186 Q180 182 150 186 Z"
+                  fill="#ffffff"
+                  stroke="#8b5a3c"
+                  stroke-width="3.6"
+                  stroke-linejoin="round"
+                />
+
+                <!-- School Collar & Tie / Ribbon -->
+                <path d="M167 186 L180 198 L193 186" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" />
+                ${isFemale ? `
+                  <path d="M180 197 L170 192 L172 202 Z" fill="#ec4899" />
+                  <path d="M180 197 L190 192 L188 202 Z" fill="#ec4899" />
+                  <circle cx="180" cy="197" r="3.5" fill="#be185d" />
+                ` : `
+                  <polygon points="180,197 175,204 177,222 180,226 183,222 185,204" fill="#2563eb" />
+                `}
+
+                <!-- Thanh Mien 2 Emblem on Left Chest -->
+                <path d="M158 202 L165 204.5 V210 C165 213.5 162 216 158 217 C154 216 151 213.5 151 210 V204.5 Z" fill="url(#${prefix}Tm2Badge)" />
+                <circle cx="158" cy="208.5" r="2.2" fill="#ffffff" />
+
+                <!-- Left Stubby Arm (Interactive Wave Arm) -->
+                <g class="${armWaveClass}">
+                  <path
+                    d="M150 192 C134 196 128 208 133 218 C137 224 146 220 151 212"
+                    fill="#ffffff"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- Right Stubby Arm -->
+                <g>
+                  <path
+                    d="M210 192 C226 196 232 208 227 218 C223 224 214 220 209 212"
+                    fill="#ffffff"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </g>
+
+              <!-- Z-Layer 3: Reference-Matched Large Chibi Head & Rounded Ears -->
+              <g filter="url(#${prefix}CrayonOutline)">
+                <!-- Left & Right Prominent Rounded Chibi Ears -->
+                <path
+                  d="M126 124 C112 122 108 144 123 152 C127 154 130 152 131 148"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="3.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M234 124 C248 122 252 144 237 152 C233 154 230 152 229 148"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="3.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Main Large Rounded Chibi Head -->
+                <path
+                  d="M180 76 C140 76 125 102 127 136 C129 168 146 184 166 187 C173 188 187 188 194 187 C214 184 231 168 233 136 C235 102 220 76 180 76 Z"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Soft Rosy Cheek Blush -->
+                <ellipse cx="148" cy="142" rx="13" ry="8" fill="url(#${prefix}BlushGrad)" />
+                <ellipse cx="212" cy="142" rx="13" ry="8" fill="url(#${prefix}BlushGrad)" />
+              </g>
+
+              <!-- Z-Layer 4: Expressive Eyes, Brows & Mouth -->
+              <g>
+                ${renderChibiExpression(expression, hairMain)}
+              </g>
+
+              <!-- Z-Layer 5: Clean Hair Crown, Bangs & Side Locks Anchored Flush to Head -->
+              <g class="chibi-hair-sway" filter="url(#${prefix}CrayonOutline)">
+                ${isFemale ? `
+                  <!-- Female Hair: Smooth crown cap + soft parted bangs sitting right on forehead + side framing locks -->
+                  <path
+                    d="M128 118 C128 84 150 72 180 72 C210 72 232 84 232 118 C221 102 204 97 186 108 L180 99 L174 108 C156 97 139 102 128 118 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Left & Right Side Framing Hair Locks attached directly to upper temples/ears -->
+                  <path
+                    d="M128 114 C124 132 125 154 132 172 C136 174 139 170 138 164 C135 146 135 128 136 116 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M232 114 C236 132 235 154 228 172 C224 174 221 170 222 164 C225 146 225 128 224 116 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Subtle soft highlight arc -->
+                  <path d="M154 85 Q180 79 206 85" fill="none" stroke="${hairSoft}" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+                ` : `
+                  <!-- Male Hair: Cute short schoolboy bangs & crown sitting cleanly on head -->
+                  <path
+                    d="M128 118 C129 84 151 72 180 72 C209 72 231 84 232 118 C220 103 204 99 191 107 L180 98 L168 108 C153 100 139 104 128 118 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M154 85 Q180 79 206 85" fill="none" stroke="${hairSoft}" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+                `}
+              </g>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCareerCharacterSvg(gender, career, options = {}) {
+      const { expression = 'happy', armWaveClass = '' } = options;
+      const isFemale = gender === 'female';
+      const prefix = `car_${gender}_${Math.random().toString(36).slice(2, 7)}`;
+      const hairMain = isFemale ? '#6b3e26' : '#293241';
+      const hairShade = isFemale ? '#4e2b18' : '#18202c';
+      const hairSoft = isFemale ? '#8d5638' : '#475569';
+      const primary = career.sceneTheme.outfitPrimary;
+      const secondary = career.sceneTheme.outfitSecondary;
+      const gearType = career.sceneTheme.gearType;
+
+      return `
+        <svg viewBox="0 0 360 330" class="w-full h-full overflow-visible" aria-hidden="true">
+          ${renderChibiDefs(prefix)}
+
+          <g class="chibi-rig">
+            <g class="chibi-head-sway">
+              <!-- Z-Layer 0: Female Back Hair -->
+              ${isFemale ? `
+                <g class="chibi-hair-sway" filter="url(#${prefix}CrayonOutline)">
+                  <path
+                    d="M124 106 C120 148 122 192 135 224 Q180 234 225 224 C238 192 240 148 236 106 C224 76 136 76 124 106 Z"
+                    fill="${hairShade}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              ` : ''}
+
+              <!-- Z-Layer 1: Future Career Holo-Pack / Jet-Module -->
+              <g class="float-slow" style="animation-duration: 4s;" filter="url(#${prefix}CrayonOutline)">
+                <rect
+                  x="206"
+                  y="192"
+                  width="36"
+                  height="46"
+                  rx="14"
+                  fill="${secondary}"
+                  stroke="#8b5a3c"
+                  stroke-width="3.2"
+                />
+                <circle cx="224" cy="212" r="7.5" fill="#ffffff" fill-opacity="0.45" />
+                <circle cx="224" cy="212" r="3.5" fill="#ffffff" />
+              </g>
+
+              <!-- Z-Layer 2: Chibi Career Body, Stubby Arms & Boots -->
+              <g filter="url(#${prefix}CrayonOutline)">
+                <!-- Boots -->
+                <rect x="159" y="246" width="15" height="30" rx="7" fill="#1e293b" stroke="#8b5a3c" stroke-width="3" />
+                <ellipse cx="165" cy="278" rx="13" ry="6" fill="${primary}" stroke="#8b5a3c" stroke-width="2.6" />
+
+                <rect x="186" y="246" width="15" height="30" rx="7" fill="#1e293b" stroke="#8b5a3c" stroke-width="3" />
+                <ellipse cx="194" cy="278" rx="13" ry="6" fill="${primary}" stroke="#8b5a3c" stroke-width="2.6" />
+
+                <!-- Lower Career Suit / Skirt -->
+                ${isFemale ? `
+                  <path
+                    d="M148 228 L212 228 L219 252 Q180 258 141 252 Z"
+                    fill="${primary}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                ` : `
+                  <rect
+                    x="151"
+                    y="228"
+                    width="58"
+                    height="24"
+                    rx="9"
+                    fill="${primary}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                  />
+                `}
+
+                <!-- Stubby Chibi Career Torso -->
+                <path
+                  d="M150 186 C146 196 146 218 151 232 L209 232 C214 218 214 196 210 186 Q180 182 150 186 Z"
+                  fill="${primary}"
+                  stroke="#8b5a3c"
+                  stroke-width="3.6"
+                  stroke-linejoin="round"
+                />
+                <!-- Career Sash & Emblem -->
+                <line x1="180" y1="187" x2="180" y2="231" stroke="${secondary}" stroke-width="4" stroke-linecap="round" />
+                <circle cx="163" cy="205" r="8" fill="#ffffff" fill-opacity="0.92" />
+                <text x="163" y="208.5" text-anchor="middle" font-size="9.5">${career.emoji}</text>
+
+                <!-- Left Stubby Arm + Holo Orb -->
+                <g class="${armWaveClass}">
+                  <path
+                    d="M150 192 C133 196 127 208 132 218 C136 224 146 220 151 212"
+                    fill="${primary}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="125" cy="204" r="5.5" fill="${secondary}" class="float-fast" />
+                </g>
+
+                <!-- Right Stubby Arm -->
+                <g>
+                  <path
+                    d="M210 192 C227 196 233 208 228 218 C224 224 214 220 209 212"
+                    fill="${primary}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </g>
+
+              <!-- Z-Layer 3: Large Chibi Head & Rounded Ears -->
+              <g filter="url(#${prefix}CrayonOutline)">
+                <path
+                  d="M126 124 C112 122 108 144 123 152 C127 154 130 152 131 148"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="3.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M234 124 C248 122 252 144 237 152 C233 154 230 152 229 148"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="3.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <path
+                  d="M180 76 C140 76 125 102 127 136 C129 168 146 184 166 187 C173 188 187 188 194 187 C214 184 231 168 233 136 C235 102 220 76 180 76 Z"
+                  fill="url(#${prefix}SkinGrad)"
+                  stroke="#8b5a3c"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+
+                <ellipse cx="148" cy="142" rx="13" ry="8" fill="url(#${prefix}BlushGrad)" />
+                <ellipse cx="212" cy="142" rx="13" ry="8" fill="url(#${prefix}BlushGrad)" />
+              </g>
+
+              <!-- Z-Layer 4: Expressive Eyes, Brows & Mouth -->
+              <g>
+                ${renderChibiExpression(expression, hairMain)}
+              </g>
+
+              <!-- Z-Layer 5: Clean Hair Crown, Bangs & Side Locks -->
+              <g class="chibi-hair-sway" filter="url(#${prefix}CrayonOutline)">
+                ${isFemale ? `
+                  <path
+                    d="M128 118 C128 84 150 72 180 72 C210 72 232 84 232 118 C221 102 204 97 186 108 L180 99 L174 108 C156 97 139 102 128 118 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M128 114 C124 132 125 154 132 172 C136 174 139 170 138 164 C135 146 135 128 136 116 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M232 114 C236 132 235 154 228 172 C224 174 221 170 222 164 C225 146 225 128 224 116 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M154 85 Q180 79 206 85" fill="none" stroke="${hairSoft}" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />
+                ` : `
+                  <path
+                    d="M128 118 C129 84 151 72 180 72 C209 72 231 84 232 118 C220 103 204 99 191 107 L180 98 L168 108 C153 100 139 104 128 118 Z"
+                    fill="${hairMain}"
+                    stroke="#8b5a3c"
+                    stroke-width="3.4"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M154 85 Q180 79 206 85" fill="none" stroke="${hairSoft}" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+                `}
+              </g>
+
+              <!-- Z-Layer 6: Career Headgear / Visor / Mic -->
+              <g class="chibi-hair-sway">
+                ${gearType === 'vr_headset' || gearType === 'robot_visor' || gearType === 'space_visor' ? `
+                  <rect x="142" y="106" width="76" height="14" rx="7" fill="${secondary}" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.6" />
+                  <line x1="150" y1="111" x2="172" y2="111" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                ` : gearType === 'creator_mic' ? `
+                  <path d="M129 124 C129 84 231 84 231 124" fill="none" stroke="${secondary}" stroke-width="3.6" />
+                  <path d="M130 136 Q134 148 164 145" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="166" cy="145" r="3.8" fill="${secondary}" />
+                ` : `
+                  <path d="M144 96 Q180 86 216 96" fill="none" stroke="${secondary}" stroke-width="3.6" stroke-linecap="round" />
+                  <circle cx="180" cy="91" r="4.5" fill="${secondary}" />
+                `}
+              </g>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       STAGE 1 LOGIC: STUDENT SKIN SELECTION
+       ========================================================================= */
+    function initStage1Previews() {
+      document.getElementById('previewMaleSvg').innerHTML = renderStudentSvg('male', { withBackpack: true });
+      document.getElementById('previewFemaleSvg').innerHTML = renderStudentSvg('female', { withBackpack: true });
+      renderStage1Avatar();
+    }
+
+    function selectStudentSkin(gender) {
+      state.studentSkin = gender;
+      const isMale = gender === 'male';
+
+      const cardMale = document.getElementById('cardMale');
+      const cardFemale = document.getElementById('cardFemale');
+      const badgeMale = document.getElementById('badgeMale');
+      const badgeFemale = document.getElementById('badgeFemale');
+      const titleEl = document.getElementById('stage1AvatarTitle');
+      const bubbleEl = document.getElementById('stage1Bubble');
+
+      cardMale.classList.toggle('ring-4', isMale);
+      cardMale.classList.toggle('ring-sky-300', isMale);
+      cardMale.classList.toggle('border-sky-500', isMale);
+
+      cardFemale.classList.toggle('ring-4', !isMale);
+      cardFemale.classList.toggle('ring-pink-300', !isMale);
+      cardFemale.classList.toggle('border-pink-500', !isMale);
+
+      badgeMale.classList.toggle('hidden', !isMale);
+      badgeFemale.classList.toggle('hidden', isMale);
+
+      titleEl.textContent = isMale ? 'Thanh Mien 2 Male Student' : 'Thanh Mien 2 Female Student';
+      bubbleEl.textContent = isMale
+        ? 'Awesome choice! Ready to explore future careers as a Thanh Mien 2 Male Student!'
+        : 'Great choice! Ready to explore future careers as a Thanh Mien 2 Female Student!';
+      bubbleEl.classList.remove('bubble-pop');
+      void bubbleEl.offsetWidth;
+      bubbleEl.classList.add('bubble-pop');
+
+      runStage1Action('excited', 'anim-wave-arm', 1400, 'anim-cheer', 12);
+    }
+
+    function runStage1Action(expression, waveClass, waveDurationMs, bodyAnimClass, particleCount) {
+      if (state.stage1ActionTimer) {
+        clearTimeout(state.stage1ActionTimer);
+        state.stage1ActionTimer = null;
+      }
+
+      state.stage1Expr = expression;
+      state.stage1WaveClass = waveClass;
+      renderStage1Avatar();
+
+      const mount = document.getElementById('stage1CharacterMount');
+      if (mount && bodyAnimClass) {
+        mount.classList.remove('anim-cheer', 'anim-work-pulse');
+        void mount.offsetWidth;
+        mount.classList.add(bodyAnimClass);
+      }
+
+      if (particleCount > 0) {
+        spawnParticles('stage1Particles', particleCount);
+      }
+
+      state.stage1ActionTimer = setTimeout(() => {
+        state.stage1Expr = 'happy';
+        state.stage1WaveClass = '';
+        if (mount) {
+          mount.classList.remove('anim-cheer', 'anim-work-pulse');
+        }
+        renderStage1Avatar();
+        state.stage1ActionTimer = null;
+      }, waveDurationMs);
+    }
+
+    function renderStage1Avatar() {
+      const mount = document.getElementById('stage1CharacterMount');
+      if (!mount) return;
+      mount.innerHTML = renderStudentSvg(state.studentSkin, {
+        withBackpack: true,
+        expression: state.stage1Expr,
+        armWaveClass: state.stage1WaveClass
+      });
+    }
+
+    function triggerStage1Cheer() {
+      const bubble = document.getElementById('stage1Bubble');
+      if (bubble) {
+        bubble.textContent = 'Go Thanh Mien 2! Let’s discover our dream future jobs!';
+        bubble.classList.remove('bubble-pop');
+        void bubble.offsetWidth;
+        bubble.classList.add('bubble-pop');
+      }
+      runStage1Action('cheer', 'anim-wave-arm', 1600, 'anim-cheer', 14);
+    }
+
+    /* =========================================================================
+       STAGE 2 LOGIC: 10 SKILLS (PICK 5) & 10 INTERESTS (PICK 5)
+       ========================================================================= */
+    function renderTraitGrids() {
+      const skillsGrid = document.getElementById('skillsGrid');
+      const interestsGrid = document.getElementById('interestsGrid');
+
+      skillsGrid.innerHTML = SKILLS_LIST.map((item) => {
+        const selected = state.selectedSkills.has(item.id);
+        return `
+          <button
+            type="button"
+            data-skill-id="${item.id}"
+            onclick="toggleSkill('${item.id}')"
+            class="choice-pill text-left px-3.5 py-2.5 rounded-2xl border-2 font-semibold text-xs sm:text-sm flex items-center justify-between gap-2 cursor-pointer ${
+              selected
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
+                : 'bg-white hover:bg-indigo-50/70 text-slate-700 border-slate-200 hover:border-indigo-300'
+            }"
+          >
+            <span class="flex items-center gap-2">
+              <span class="text-base">${item.emoji}</span>
+              <span>${item.label}</span>
+            </span>
+            <span class="text-xs font-extrabold">${selected ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+
+      interestsGrid.innerHTML = INTERESTS_LIST.map((item) => {
+        const selected = state.selectedInterests.has(item.id);
+        return `
+          <button
+            type="button"
+            data-interest-id="${item.id}"
+            onclick="toggleInterest('${item.id}')"
+            class="choice-pill text-left px-3.5 py-2.5 rounded-2xl border-2 font-semibold text-xs sm:text-sm flex items-center justify-between gap-2 cursor-pointer ${
+              selected
+                ? 'bg-pink-500 text-white border-pink-500 shadow-md shadow-pink-500/20'
+                : 'bg-white hover:bg-pink-50/70 text-slate-700 border-slate-200 hover:border-pink-300'
+            }"
+          >
+            <span class="flex items-center gap-2">
+              <span class="text-base">${item.emoji}</span>
+              <span>${item.label}</span>
+            </span>
+            <span class="text-xs font-extrabold">${selected ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+
+      updateProgressUI();
+    }
+
+    function toggleSkill(skillId) {
+      if (state.currentStage !== 2) return;
+      if (state.selectedSkills.has(skillId)) {
+        state.selectedSkills.delete(skillId);
+        clearPendingAutoAdvance();
+      } else {
+        if (state.selectedSkills.size >= 5) {
+          const col = document.getElementById('skillsColumnCard');
+          col.classList.remove('shake-gentle');
+          void col.offsetWidth;
+          col.classList.add('shake-gentle');
+          showFeedbackToast('You already picked 5 skills! Deselect one first to swap.');
+          return;
+        }
+        state.selectedSkills.add(skillId);
+      }
+      renderTraitGrids();
+      checkAutoAdvanceToStage3();
+    }
+
+    function toggleInterest(interestId) {
+      if (state.currentStage !== 2) return;
+      if (state.selectedInterests.has(interestId)) {
+        state.selectedInterests.delete(interestId);
+        clearPendingAutoAdvance();
+      } else {
+        if (state.selectedInterests.size >= 5) {
+          const col = document.getElementById('interestsColumnCard');
+          col.classList.remove('shake-gentle');
+          void col.offsetWidth;
+          col.classList.add('shake-gentle');
+          showFeedbackToast('You already picked 5 interests! Deselect one first to swap.');
+          return;
+        }
+        state.selectedInterests.add(interestId);
+      }
+      renderTraitGrids();
+      checkAutoAdvanceToStage3();
+    }
+
+    function updateProgressUI() {
+      const sCount = state.selectedSkills.size;
+      const iCount = state.selectedInterests.size;
+      const total = sCount + iCount;
+      const percent = (total / 10) * 100;
+
+      document.getElementById('totalProgressCount').textContent = total;
+      document.getElementById('skillCounterBadge').textContent = `Skills: ${sCount} / 5`;
+      document.getElementById('interestCounterBadge').textContent = `Interests: ${iCount} / 5`;
+      document.getElementById('skillsPillFraction').textContent = `${sCount}/5`;
+      document.getElementById('interestsPillFraction').textContent = `${iCount}/5`;
+      document.getElementById('mainProgressBar').style.width = `${percent}%`;
+
+      const statusEl = document.getElementById('progressStatusMessage');
+      const instantBtn = document.getElementById('instantRevealBtn');
+
+      if (sCount === 5 && iCount === 5) {
+        statusEl.innerHTML = '🎉 <strong class="text-emerald-700">10/10 complete!</strong> Matching your future career and opening Stage 3...';
+        instantBtn.classList.remove('hidden');
+      } else {
+        instantBtn.classList.add('hidden');
+        const needS = Math.max(0, 5 - sCount);
+        const needI = Math.max(0, 5 - iCount);
+        const parts = [];
+        if (needS > 0) parts.push(`${needS} more skill${needS > 1 ? 's' : ''}`);
+        if (needI > 0) parts.push(`${needI} more interest${needI > 1 ? 's' : ''}`);
+        statusEl.textContent = `Select ${parts.join(' and ')} to fill the progress bar.`;
+      }
+    }
+
+    function checkAutoAdvanceToStage3() {
+      clearPendingAutoAdvance();
+      if (state.selectedSkills.size === 5 && state.selectedInterests.size === 5) {
+        state.unlockedStage = Math.max(state.unlockedStage, 3);
+        state.autoAdvanceTimer = setTimeout(() => {
+          if (state.currentStage === 2 && state.selectedSkills.size === 5 && state.selectedInterests.size === 5) {
+            goToStage(3);
+          }
+        }, 1100);
+      }
+    }
+
+    function autoFillRandomTraits() {
+      clearPendingAutoAdvance();
+      const shuffledSkills = [...SKILLS_LIST].sort(() => Math.random() - 0.5).slice(0, 5);
+      const shuffledInterests = [...INTERESTS_LIST].sort(() => Math.random() - 0.5).slice(0, 5);
+      state.selectedSkills = new Set(shuffledSkills.map((s) => s.id));
+      state.selectedInterests = new Set(shuffledInterests.map((i) => i.id));
+      renderTraitGrids();
+      checkAutoAdvanceToStage3();
+    }
+
+    function clearAllTraits() {
+      clearPendingAutoAdvance();
+      state.selectedSkills.clear();
+      state.selectedInterests.clear();
+      renderTraitGrids();
+    }
+
+    /* =========================================================================
+       STAGE 3: CAREER MATCHING ENGINE & RICH REVEAL
+       ========================================================================= */
+    function computeMatchedCareer() {
+      let bestCareer = FUTURE_CAREERS[0];
+      let highestScore = -1;
+      let maxPossible = 1;
+
+      for (const career of FUTURE_CAREERS) {
+        let score = 0;
+        let possible = 0;
+
+        for (const [skillId, weight] of Object.entries(career.skillWeights)) {
+          possible += weight;
+          if (state.selectedSkills.has(skillId)) score += weight;
+        }
+        for (const [interestId, weight] of Object.entries(career.interestWeights)) {
+          possible += weight;
+          if (state.selectedInterests.has(interestId)) score += weight;
+        }
+
+        // Slight tie-breaker based on total selected traits matching any key area
+        const tieBreaker = Math.random() * 0.15;
+        if (score + tieBreaker > highestScore) {
+          highestScore = score + tieBreaker;
+          bestCareer = career;
+          maxPossible = Math.max(possible, 1);
+        }
+      }
+
+      const rawRatio = Math.min(1, highestScore / Math.max(6, maxPossible * 0.72));
+      const matchPercent = Math.min(99, Math.max(82, Math.round(82 + rawRatio * 17)));
+
+      return { career: bestCareer, matchPercent };
+    }
+
+    function populateStage3() {
+      const { career, matchPercent } = computeMatchedCareer();
+      state.currentCareer = career;
+      state.speechIndex = 0;
+
+      const isMale = state.studentSkin === 'male';
+      document.getElementById('careerCategoryTag').textContent = career.category;
+      document.getElementById('stage3AvatarCaption').textContent = career.title;
+      document.getElementById('stage3SkinOriginTag').textContent = isMale ? 'TM2 Male Skin' : 'TM2 Female Skin';
+
+      // Background & Floating Scene Props
+      const bgLayer = document.getElementById('careerBgLayer');
+      bgLayer.style.background = career.sceneTheme.bgGradient;
+
+      const propsLayer = document.getElementById('careerPropsLayer');
+      const propCoords = [
+        { left: '10%', top: '24%', anim: 'float-slow', delay: '0s' },
+        { right: '11%', top: '20%', anim: 'float-fast', delay: '-1.2s' },
+        { left: '13%', bottom: '20%', anim: 'float-fast', delay: '-2.1s' },
+        { right: '12%', bottom: '24%', anim: 'float-slow', delay: '-0.8s' }
+      ];
+
+      propsLayer.innerHTML = career.sceneTheme.propIcons.map((icon, idx) => {
+        const pos = propCoords[idx] || propCoords[0];
+        const posStyle = Object.entries(pos)
+          .filter(([k]) => !['anim', 'delay'].includes(k))
+          .map(([k, v]) => `${k}:${v}`)
+          .join(';');
+        return `
+          <button
+            type="button"
+            onclick="event.stopPropagation(); triggerCharacterAction('work', 'Ooh! Checking out ${icon} in my ${career.title} toolkit!')"
+            title="Click prop to interact"
+            style="${posStyle}; animation-delay:${pos.delay}"
+            class="pointer-events-auto ${pos.anim} w-11 h-11 rounded-2xl bg-white/85 hover:bg-white shadow-md border border-white flex items-center justify-center text-xl cursor-pointer transition hover:scale-110 active:scale-95"
+          >
+            ${icon}
+          </button>
+        `;
+      }).join('');
+
+      // Render Future Career Avatar
+      state.stage3Expr = 'excited';
+      state.stage3WaveClass = 'anim-wave-arm';
+      renderCareerAvatar();
+      if (state.stage3ActionTimer) clearTimeout(state.stage3ActionTimer);
+      state.stage3ActionTimer = setTimeout(() => {
+        state.stage3Expr = 'happy';
+        state.stage3WaveClass = '';
+        renderCareerAvatar();
+        state.stage3ActionTimer = null;
+      }, 1500);
+
+      // Speech Bubble
+      const bubble = document.getElementById('careerSpeechBubble');
+      bubble.textContent = career.speechLines[0];
+      bubble.classList.remove('bubble-pop');
+      void bubble.offsetWidth;
+      bubble.classList.add('bubble-pop');
+
+      // Selected 5+5 Chips
+      const chosenSkillObjects = SKILLS_LIST.filter((s) => state.selectedSkills.has(s.id));
+      const chosenInterestObjects = INTERESTS_LIST.filter((i) => state.selectedInterests.has(i.id));
+      document.getElementById('selectedTraitsSummary').innerHTML = [
+        ...chosenSkillObjects.map((s) => `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">${s.emoji} ${s.label}</span>`),
+        ...chosenInterestObjects.map((i) => `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-800">${i.emoji} ${i.label}</span>`)
+      ].join('');
+
+      // Panel 1: Career Identity & Market Competition
+      const iconBox = document.getElementById('careerIconBox');
+      iconBox.textContent = career.emoji;
+      iconBox.classList.remove('anim-spin-badge');
+      void iconBox.offsetWidth;
+      iconBox.classList.add('anim-spin-badge');
+
+      document.getElementById('matchScoreBadge').textContent = `${matchPercent}% Trait Match`;
+      document.getElementById('panelCareerTitle').textContent = career.title;
+      document.getElementById('panelCareerTagline').textContent = career.tagline;
+      document.getElementById('competitionBadge').textContent = career.competitionLabel;
+      document.getElementById('competitionMeterBar').style.width = `${career.competitionPercent}%`;
+      document.getElementById('competitionSummary').textContent = career.competitionSummary;
+
+      // Panel 2: Estimated Salary & Main Responsibilities
+      document.getElementById('growthOutlookBadge').textContent = career.growthBadge;
+      document.getElementById('salaryRangeText').textContent = career.salaryRange;
+      document.getElementById('salaryNoteText').textContent = career.salaryNote;
+
+      const respList = document.getElementById('responsibilitiesList');
+      if (respList) {
+        respList.innerHTML = career.responsibilities
+          .map(
+            (item, index) => `
+              <li class="flex items-start gap-2.5 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3">
+                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span>
+                <span class="leading-relaxed">${item}</span>
+              </li>
+            `
+          )
+          .join('');
+      }
+    }
+
+    function renderCareerAvatar() {
+      if (!state.currentCareer) return;
+      const mount = document.getElementById('careerCharacterMount');
+      if (!mount) return;
+      mount.innerHTML = renderCareerCharacterSvg(state.studentSkin, state.currentCareer, {
+        expression: state.stage3Expr,
+        armWaveClass: state.stage3WaveClass
+      });
+    }
+
+    function triggerCharacterAction(actionType, customLine = null) {
+      if (!state.currentCareer) return;
+      const mount = document.getElementById('careerCharacterMount');
+      const bubble = document.getElementById('careerSpeechBubble');
+
+      if (actionType === 'wave') {
+        renderCareerAvatar({ expression: 'surprised', armWaveClass: 'anim-wave-arm' });
+        spawnParticles('stage3Particles', 10);
+        if (bubble) {
+          bubble.textContent = customLine || `Hello from Thanh Mien 2! Welcome to my role as a ${state.currentCareer.title}!`;
+        }
+      } else if (actionType === 'work') {
+        renderCareerAvatar({ expression: 'focused', armWaveClass: '' });
+        spawnParticles('stage3Particles', 12);
+        if (mount) {
+          mount.classList.remove('anim-work-pulse');
+          void mount.offsetWidth;
+          mount.classList.add('anim-work-pulse');
+        }
+        if (bubble) {
+          bubble.textContent = customLine || `Demonstrating core ${state.currentCareer.title} skills in action!`;
+        }
+      } else {
+        renderCareerAvatar({ expression: 'cheer', armWaveClass: 'anim-wave-arm' });
+        spawnParticles('stage3Particles', 18);
+        if (mount) {
+          mount.classList.remove('anim-cheer');
+          void mount.offsetWidth;
+          mount.classList.add('anim-cheer');
+        }
+        if (bubble) {
+          bubble.textContent = customLine || `Woohoo! Shaping the future with ${state.currentCareer.title}!`;
+        }
+      }
+
+      if (bubble) {
+        bubble.classList.remove('bubble-pop');
+        void bubble.offsetWidth;
+        bubble.classList.add('bubble-pop');
+      }
+
+      setTimeout(() => {
+        renderCareerAvatar({ expression: 'happy', armWaveClass: '' });
+      }, 1600);
+    }
+
+    function cycleSpeechBubble() {
+      if (!state.currentCareer) return;
+      const lines = state.currentCareer.speechLines;
+      state.speechIndex = (state.speechIndex + 1) % lines.length;
+      const bubble = document.getElementById('careerSpeechBubble');
+      bubble.textContent = lines[state.speechIndex];
+      bubble.classList.remove('bubble-pop');
+      void bubble.offsetWidth;
+      bubble.classList.add('bubble-pop');
+      spawnParticles('stage3Particles', 6);
+      renderCareerAvatar({ expression: state.speechIndex % 2 === 1 ? 'surprised' : 'happy', armWaveClass: '' });
+      setTimeout(() => renderCareerAvatar({ expression: 'happy', armWaveClass: '' }), 1100);
+    }
+
+    /* =========================================================================
+       STAGE NAVIGATION & RESET
+       ========================================================================= */
+    function updateStepperVisuals() {
+      const stages = [1, 2, 3];
+      stages.forEach((s) => {
+        const btn = document.getElementById(`stepBtn${s}`);
+        if (!btn) return;
+        const badge = btn.querySelector('span');
+        if (state.currentStage === s) {
+          btn.className = 'px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-indigo-600 text-white shadow-sm';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-xs';
+        } else if (s <= state.unlockedStage) {
+          btn.className = 'px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-indigo-50 text-indigo-700 hover:bg-indigo-100';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-indigo-200 text-indigo-800 flex items-center justify-center text-xs';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-slate-100 text-slate-400';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs';
+        }
+      });
+    }
+
+    function jumpToStageIfAllowed(targetStage) {
+      if (targetStage === 3 && (state.selectedSkills.size < 5 || state.selectedInterests.size < 5)) {
+        showFeedbackToast('Pick 5 skills and 5 interests in Stage 2 first to unlock your Future Job!');
+        goToStage(2);
+        return;
+      }
+      goToStage(targetStage);
+    }
+
+    function goToStage(stageNum) {
+      clearPendingAutoAdvance();
+      hideFeedbackToast();
+      if (state.stage1ActionTimer) {
+        clearTimeout(state.stage1ActionTimer);
+        state.stage1ActionTimer = null;
+      }
+      if (state.stage3ActionTimer) {
+        clearTimeout(state.stage3ActionTimer);
+        state.stage3ActionTimer = null;
+      }
+      state.stage1Expr = 'happy';
+      state.stage1WaveClass = '';
+      state.stage3Expr = 'happy';
+      state.stage3WaveClass = '';
+
+      if (stageNum === 3) {
+        if (state.selectedSkills.size !== 5 || state.selectedInterests.size !== 5) {
+          showFeedbackToast('Please select 5 skills and 5 interests first.');
+          stageNum = 2;
+        } else {
+          state.unlockedStage = Math.max(state.unlockedStage, 3);
+        }
+      }
+
+      state.currentStage = stageNum;
+      state.unlockedStage = Math.max(state.unlockedStage, stageNum);
+
+      document.getElementById('stage1').classList.toggle('hidden', stageNum !== 1);
+      document.getElementById('stage2').classList.toggle('hidden', stageNum !== 2);
+      document.getElementById('stage3').classList.toggle('hidden', stageNum !== 3);
+
+      const activeSec = document.getElementById(`stage${stageNum}`);
+      if (activeSec) {
+        activeSec.classList.remove('stage-enter');
+        void activeSec.offsetWidth;
+        activeSec.classList.add('stage-enter');
+      }
+
+      if (stageNum === 1) {
+        renderStage1Avatar();
+      } else if (stageNum === 2) {
+        renderTraitGrids();
+      } else if (stageNum === 3) {
+        populateStage3();
+      }
+
+      updateStepperVisuals();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEntireGame() {
+      clearPendingAutoAdvance();
+      state.selectedSkills.clear();
+      state.selectedInterests.clear();
+      state.unlockedStage = 1;
+      state.currentCareer = null;
+      selectStudentSkin('male');
+      goToStage(1);
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initStage1Previews();
+      selectStudentSkin('male');
+      renderTraitGrids();
+      updateStepperVisuals();
+    });
+  </script>
+</body>
+</html>
